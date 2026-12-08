@@ -44,19 +44,16 @@
   .fridge { position: absolute; top: 0; bottom: 0; width: 14px; background: linear-gradient(var(--acc), transparent 85%); opacity: .55; }
 
   /* ---------- 2 · Inspiration ---------- */
-  .insp { display: grid; grid-template-columns: 1fr 520px 1fr; grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 48px; }
-  .insp > h2 { font-size: 58px; }
-  .insp > h2 { grid-column: 1 / -1; }
-  .shot { margin: 0; display: flex; flex-direction: column; gap: 18px; }
-  .shot img { display: block; width: 100%; border-radius: 20px; outline: 1px solid oklch(100% 0 0 / .1); outline-offset: -1px; }
-  .ad { grid-column: 2; grid-row: 2; align-self: start; }
-  .ad img { height: 600px; object-fit: cover; }
-  .msg { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 40px; justify-content: center; }
-  .msg .big { font-size: 104px; line-height: 1; color: var(--acc); }
-  .msg p.body { font-size: 34px; line-height: 1.4; }
-  .trend { grid-column: 3; grid-row: 2; align-self: start; }
-  .trend img { height: 500px; width: auto; max-width: 100%; object-fit: cover; }
-  .shot figcaption { font-size: 28px; line-height: 1.4; }
+  .insp { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; padding-top: 80px; }
+  .insp h2 { font-size: 58px; }
+  .folio { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 30px; background: var(--cell); }
+  .folio img { display: block; height: 600px; width: auto; border-radius: 18px; }
+  .meta { display: flex; gap: 0; justify-content: center; }
+  .meta > div { padding: 0 56px; display: flex; flex-direction: column; gap: 6px; }
+  .meta > div + div { border-inline-start: 1px solid var(--line); }
+  .meta dt { font-size: 24px; font-weight: 700; color: var(--acc); letter-spacing: .02em; }
+  .meta dd { margin: 0; font-size: 34px; font-weight: 700; }
+  .meta dd small { display: block; font-size: 24px; font-weight: 400; color: var(--dim); margin-top: 4px; }
 
   /* ---------- 3 / 4 · Ideas ---------- */
   .idea { display: grid; grid-template-columns: 1fr 480px 1fr; grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 64px; padding-top: 80px; }
@@ -92,7 +89,15 @@
   .story .song span { display: flex; flex-direction: column; gap: 8px; }
   .story .song span::before, .story .song span::after { content: ''; height: 11px; border-radius: 6px; background: oklch(40% 0.01 150); width: var(--w, 80%); }
   .story .song span::after { width: calc(var(--w, 80%) * .55); background: oklch(28% 0.01 150); }
-  .story .song em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--acc); }
+  .story .sticker-music { position: absolute; top: 64px; z-index: 1; left: 50%; transform: translateX(-50%) rotate(-4deg); display: grid; grid-template-columns: 40px auto 22px; gap: 10px; align-items: center; background: white; color: oklch(14% 0.01 150); border-radius: 14px; padding: 8px 12px 8px 8px; white-space: nowrap; box-shadow: 0 10px 30px oklch(0% 0 0 / .35); }
+  .story .sticker-music i { width: 40px; height: 40px; border-radius: 8px; background: var(--acc); }
+  .story .sticker-music span { display: flex; flex-direction: column; font: 700 15px/1.2 'Heebo', sans-serif; }
+  .story .sticker-music em { font-style: normal; font-weight: 400; color: oklch(45% 0.01 150); font-size: 13px; }
+  .story .sticker-music u { display: flex; gap: 3px; align-items: end; height: 18px; text-decoration: none; background: linear-gradient(90deg, var(--acc) 0 3px, transparent 3px 6px, var(--acc) 6px 9px, transparent 9px 12px, var(--acc) 12px 15px, transparent 15px); clip-path: polygon(0 40%, 20% 40%, 20% 0, 40% 0, 40% 60%, 60% 60%, 60% 20%, 80% 20%, 80% 100%, 0 100%); }
+  .story .search { background: oklch(26% 0.01 150); border-radius: 10px; padding: 9px 12px; font-size: 14px; color: var(--dim); }
+  .story .tabs { display: flex; gap: 18px; font-size: 15px; color: var(--dim); }
+  .story .tabs b { color: white; border-bottom: 2px solid white; padding-bottom: 4px; }
+  .story .song em { font-style: normal; font-size: 22px; font-weight: 700; color: var(--acc); }
   /* flavour finder screen */
   .finder { padding: 56px 22px 0; display: flex; flex-direction: column; gap: 18px; font-family: 'Heebo', sans-serif; }
   .finder .f-title { font-family: 'Anton', sans-serif; font-size: 34px; text-transform: uppercase; letter-spacing: .02em; }
@@ -118,30 +123,18 @@
   <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו עושים מזה שני מהלכים: אפליקציה שמוצאת כל טעם בעולם, ופיצ׳ר באינסטגרם שנותן לכל טעם פסקול. </aside>
 </section>
 
-<!-- 2 · Inspiration ad + brand message -->
+<!-- 2 · Original ad + USP (portfolio) -->
 <section class="slide insp" style="--acc: var(--green)">
-  <h2 class="enter e-rise">מונסטר מוכרת מגוון: כל צבע הוא טעם, <span class="acc">וכל טעם אומר משהו עליך</span></h2>
-
-  <div class="msg enter e-rise" style="--d:1">
-    <div>
-      <p class="kicker">המסר: מגוון</p>
-      <p class="big display en">150–300 flavors</p>
-    </div>
-    <p class="body">בין 150 ל-300 טעמים לאורך השנים, תחת מותג אחד, ולכל אחד צבע ואופי משלו. המגוון הוא ה-USP שלנו.</p>
-    <p class="src">הנחת עבודה. ויקיפדיה מציינת מעל 300 טעמים בעולם (מרץ 2026)</p>
-  </div>
-
-  <figure class="shot ad enter e-rise" style="--d:1">
+  <h2 class="enter e-zoom">מונסטר מוכרת מגוון: <span class="acc">כל צבע הוא טעם</span></h2>
+  <figure class="folio enter e-zoom" style="--d:1">
     <img src="assets/all-flavors-ad.png" alt="מודעה: פחיות מונסטר בטעמים וצבעים שונים מתפוצצות סביב Juiced Mango Loco">
-    <figcaption class="src">המודעה: כל הטעמים והצבעים בפריים אחד · מקור: [להשלים]</figcaption>
   </figure>
-
-  <figure class="shot trend enter e-rise" style="--d:2">
-    <img src="assets/tiktok-trend.png" alt="צילום מסך מטיקטוק: What Monster flavour you get says about you">
-    <figcaption><b>הטרנד שהצית אותנו:</b> <span class="en">“What Monster flavour you get says about you”</span><br><span class="src">טיקטוק · חשבון: [להשלים]</span></figcaption>
-  </figure>
-
-  <aside class="notes">ההשראה שלנו מגיעה משני מקומות. הראשון הוא המודעה: כל הפחיות, כל הצבעים, בפריים אחד. מונסטר מוכרת מגוון, ולפי הנחת העבודה שלנו היו לה בין 150 ל-300 טעמים לאורך השנים. השני הוא טרנד בטיקטוק, שבו אנשים מסבירים מה הטעם שאתה בוחר אומר עליך. לקחנו את שני הדברים יחד: אם הטעם אומר משהו עליך, הוא יכול להגיד גם איזו מוזיקה אתה שומע. מכאן השם של המהלך, Expand your taste: מרחיבים את הטעם המוזיקלי, ובדרך מרחיבים גם את הטעמים שאתה שותה.</aside>
+  <dl class="meta enter e-zoom" style="--d:2">
+    <div><dt>מותג</dt><dd class="en">Monster Energy</dd></div>
+    <div><dt>המסר</dt><dd>מגוון של טעמים וצבעים</dd></div>
+    <div><dt>USP</dt><dd><span class="en">150–300</span> טעמים<small>הנחת עבודה · ויקיפדיה: מעל 300</small></dd></div>
+  </dl>
+  <aside class="notes">המודעה שבחרנו מציגה את כל הפחיות, כל הטעמים וכל הצבעים, בפריים אחד. המסר שלה הוא מגוון: מונסטר היא לא טעם אחד, אלא עשרות ומאות טעמים, ולכל אחד צבע ואופי משלו. לפי הנחת העבודה שלנו היו למונסטר בין 150 ל-300 טעמים לאורך השנים. זה ה-USP שעליו בנינו את שני המהלכים.</aside>
 </section>
 
 <!-- 3 · Move 1: world flavour finder app -->
@@ -195,9 +188,9 @@
   </header>
 
   <ol class="steps enter e-zoom" style="--d:1">
-    <li><span><b>מצלמים סטורי</b> עם פחית מונסטר ביד, כמו בטרנד.</span></li>
-    <li><span><b>פותחים את המוזיקה,</b> והשירים המוצעים מותאמים לאופי של הטעם שבתמונה.</span></li>
-    <li><span><b>מעלים.</b> כל סטורי עם פחית מקבל פסקול, ואומר משהו עליכם.</span></li>
+    <li><span><b>מצלמים סטורי</b> עם פחית מונסטר ביד.</span></li>
+    <li><span><b>פותחים את סטיקר המוזיקה.</b> ב-<span class="en">For you</span> מחכים שירים שמותאמים לטעם שבתמונה.</span></li>
+    <li><span><b>מוסיפים ומעלים.</b> כל סטורי עם פחית מקבל את הפסקול של הטעם.</span></li>
   </ol>
 
   <div class="phone enter e-zoom" style="--d:1">
@@ -206,18 +199,20 @@
       <div class="bars"><i class="on"></i><i></i><i></i></div>
       <svg class="photo" viewBox="0 0 348 708" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="348" height="708" fill="oklch(24% 0.03 215)"/>
-        <circle cx="174" cy="300" r="190" fill="oklch(40% 0.07 215)" opacity=".5"/>
-        <rect x="120" y="190" width="108" height="200" rx="14" fill="oklch(62% 0.13 215)"/>
-        <rect x="128" y="180" width="92" height="16" rx="7" fill="oklch(85% 0.02 215)"/>
-        <text x="174" y="292" text-anchor="middle" font-family="Anton" font-size="22" fill="white">ULTRA</text>
-        <text x="174" y="320" text-anchor="middle" font-family="Anton" font-size="22" fill="white">BLUE</text>
-        <path d="M70 708 C90 520 120 420 150 380 L200 380 C230 430 250 520 280 708 Z" fill="oklch(58% 0.06 60)" opacity=".85"/>
+        <circle cx="174" cy="250" r="170" fill="oklch(40% 0.07 215)" opacity=".5"/>
+        <rect x="128" y="150" width="92" height="172" rx="12" fill="oklch(62% 0.13 215)"/>
+        <rect x="135" y="141" width="78" height="14" rx="6" fill="oklch(85% 0.02 215)"/>
+        <text x="174" y="236" text-anchor="middle" font-family="Anton" font-size="19" fill="white">ULTRA</text>
+        <text x="174" y="260" text-anchor="middle" font-family="Anton" font-size="19" fill="white">BLUE</text>
+        <path d="M88 708 C104 520 124 380 150 318 L198 318 C224 380 244 520 262 708 Z" fill="oklch(58% 0.06 60)" opacity=".85"/>
       </svg>
+      <div class="sticker-music"><i></i><span><b>Song title</b><em>Artist</em></span><u></u></div>
       <div class="sheet">
-        <p class="s-head">Music · <b>Matched to your Ultra Blue</b></p>
-        <div class="song on"><i></i><span style="--w:78%"></span><em>Chill</em></div>
-        <div class="song"><i></i><span style="--w:64%"></span><em>Chill</em></div>
-        <div class="song"><i></i><span style="--w:84%"></span><em>Chill</em></div>
+        <div class="search">Search music</div>
+        <div class="tabs"><b>For you</b><span>Browse</span><span>Saved</span></div>
+        <p class="s-head">Matched to your <b>Ultra Blue</b> · Chill</p>
+        <div class="song on"><i></i><span style="--w:78%"></span><em>+</em></div>
+        <div class="song"><i></i><span style="--w:64%"></span><em>+</em></div>
       </div>
     </div>
   </div>
@@ -228,7 +223,7 @@
     <p class="src">הנחת עבודה: כיוונון ההמלצות בשיתוף <span class="en">Instagram</span>. מוזיקה בסטורי קיימת מ-2018</p>
   </div>
 
-  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. זה בדיוק הטרנד שהתחלנו ממנו, מה הפחית שלך אומרת עליך, רק שעכשיו יש לה גם פסקול. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
+  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
 </section>
 
 </div></div>
