@@ -14,4 +14,4 @@ Not data, stated as such on the slides:
 
 Can images (slides 3-4) and the green claw logo (slide 3) are cut from assets/monster-can-grid.png, a product grid supplied by the team (source to be filled in). assets/monster-ultra-lineup-ad.jpg is also from the team, unused.
 
-Songs in the slide 4 mockup are real tracks, titles and artists only, picked by us as examples of a "Chill" match for Ultra Blue: "Location" by Khalid, "Sunflower" by Post Malone and Swae Lee.
+Slide 4 mockup: story photo of an Ultra Blue can and the two album covers (Khalid, "American Teen"; "Spider-Man: Into the Spider-Verse" soundtrack) supplied by the team; the layout mirrors a team screenshot of Instagram's music picker. Songs are real tracks, titles, artists and durations only, picked by us as examples of a "Chill" match for Ultra Blue: "Location" by Khalid, "Sunflower" by Post Malone and Swae Lee.
