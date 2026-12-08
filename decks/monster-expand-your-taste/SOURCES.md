@@ -4,6 +4,7 @@
 |---|---|---|
 | "150–300 flavors over the years" | 2 | **Team working assumption**, labelled on the slide. Wikipedia states over 300 flavors worldwide as of March 2026: https://en.wikipedia.org/wiki/Monster_Energy |
 | Original ad: Monster Energy Ultra lineup, six cans on ice (assets/monster-ultra-lineup-ad.jpg) | 2 | Image supplied by the team. **Source to be filled in.**  |
+| TikTok trend "What Monster flavour you get says about you", the basis of move 2 | 4 | TikTok: https://vt.tiktok.com/ZSsEobgX8/ (link supplied by the team) |
 | Instagram already suggests a song for a Story automatically ("Suggested audio") | 4 | Screenshots taken by the team in Instagram, Dec 2026 (assets/instagram-suggested-audio.png; no longer shown on the slide, both mockups mirror these layouts). Background: music in Stories since 2018, https://about.instagram.com/blog/announcements/introducing-music-for-instagram-stories |
 
 Not data, stated as such on the slides:
