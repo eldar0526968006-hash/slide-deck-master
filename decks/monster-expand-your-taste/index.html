@@ -3,69 +3,92 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Expand Your Taste</title>
-<meta name="description" content="מונסטר × אפליקציות מוזיקה: שני מהלכים במדיה החברתית, לקורס חדשנות בפרסום.">
+<meta name="description" content="מונסטר · Expand your taste: מודעת המגוון ושני מהלכים במובייל ובסושיאל. חדשנות בפרסום, אלעד רז ואלדר ביכלר.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;800;900&family=Inter:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_base.css">
 <style>
+  /* Portfolio gallery direction (same as decks/portfolio): warm paper, black ink, one brand colour: Monster green. */
   :root {
-    --night: oklch(14% 0.008 150);
-    --ink:   oklch(96% 0.005 150);
-    --dim:   oklch(74% 0.01 150);
-    --line:  oklch(30% 0.01 150);
-    --cell:  oklch(19% 0.01 150);
-    --stage-bg: var(--night); --slide-bg: var(--night);
-    /* one accent per slide, taken from a can colour */
-    --green:  oklch(84% 0.23 135);
-    --violet: oklch(70% 0.2 305);
-    --cyan:   oklch(82% 0.13 215);
+    --paper: oklch(97.2% 0.008 85);
+    --ink:   oklch(21% 0.012 70);
+    --dim:   oklch(43% 0.012 70);
+    --line:  oklch(88% 0.01 80);
+    --mon:   oklch(84% 0.23 135);       /* Monster lime, on dark screens */
+    --mon-ink: oklch(48% 0.15 138);     /* text-safe green on paper */
+    --stage-bg: var(--paper); --slide-bg: var(--paper);
+    --ease-out: cubic-bezier(.22,1,.36,1);
   }
-  .slide {
-    --acc: var(--green);
-    font-family: 'Heebo', sans-serif; color: var(--ink); box-sizing: border-box; padding: 96px 120px 104px;
-    background: radial-gradient(1100px 700px at 50% 115%, color-mix(in oklch, var(--acc) 13%, transparent), transparent 70%), var(--night);
-  }
+  .slide { font-family: 'Heebo', sans-serif; color: var(--ink); background: var(--paper); box-sizing: border-box; }
+  p, h1, h2 { margin: 0; }
   .en { direction: ltr; unicode-bidi: isolate; }
-  .display { font-family: 'Anton', 'Heebo', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
-  .acc { color: var(--acc); }
-  h1, h2, h3, p { margin: 0; }
-  h2 { font-size: 64px; font-weight: 900; line-height: 1.12; letter-spacing: -0.01em; max-width: 1560px; }
-  .kicker { font-size: 30px; font-weight: 700; color: var(--acc); letter-spacing: 0.02em; margin-bottom: 18px; }
-  .src { font-size: 24px; color: var(--dim); line-height: 1.4; }
-  .tag { display: inline-block; font-size: 24px; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); color: var(--dim); }
+  .count { direction: ltr; position: absolute; top: 64px; left: 120px; font-size: 24px; font-weight: 500; color: var(--dim); letter-spacing: .04em; }
+  .count b { color: var(--ink); font-weight: 700; }
+  @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 
-  /* ---------- 1 · Cover ---------- */
-  .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 30px; }
-  .cover .pair { font-size: 40px; font-weight: 700; color: var(--dim); }
-  .cover h1 { font-size: 250px; line-height: 0.92; }
-  .cover .line { font-size: 40px; font-weight: 500; max-width: 1200px; line-height: 1.4; }
-  .cover .who { margin-top: 36px; font-size: 32px; color: var(--dim); line-height: 1.6; }
-  .cover .who b { color: var(--ink); font-weight: 700; }
-  .fridge { position: absolute; top: 0; bottom: 0; width: 14px; background: linear-gradient(var(--acc), transparent 85%); opacity: .55; }
+  /* ---------- COVER ---------- */
+  .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .folder { position: relative; width: 760px; height: 500px; margin-bottom: 44px; }
+  .folder .back { position: absolute; inset: 170px 40px 0; background: var(--ink); border-radius: 30px; }
+  .folder .back::before { content: ''; position: absolute; top: -44px; right: 0; width: 250px; height: 64px; background: var(--ink); border-radius: 22px 22px 0 0; }
+  .folder .front { position: absolute; inset: 290px 0 0; z-index: 3; background: oklch(29% 0.012 70); border-radius: 26px;
+    box-shadow: 0 30px 60px oklch(20% .02 70 / .22); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 52px 40px; box-sizing: border-box; }
+  .folder .front img { height: 92px; width: auto; display: block; }
+  .folder .front span { font-size: 26px; font-weight: 500; color: oklch(84% .01 80); letter-spacing: .06em; }
+  .can { position: absolute; z-index: 2; left: 50%; top: 40px; width: 104px; height: auto; margin-left: -52px;
+    transform: translate(var(--x), var(--y)) rotate(var(--r)); filter: drop-shadow(0 18px 20px oklch(20% .02 70 / .25)); }
+  .c1 { --x: -290px; --y: 40px; --r: -16deg; } .c2 { --x: -148px; --y: -8px; --r: -7deg; } .c3 { --x: 0px; --y: -28px; --r: 0deg; }
+  .c4 { --x: 148px; --y: -8px; --r: 7deg; } .c5 { --x: 290px; --y: 40px; --r: 16deg; }
+  .cover h1 { font-family: 'Anton', 'Heebo', sans-serif; font-weight: 400; font-size: 150px; letter-spacing: .005em; line-height: 1; text-transform: uppercase; direction: ltr; }
+  .cover h1 b { font-weight: 400; color: var(--mon-ink); }
+  .cover .sub { margin-top: 22px; font-size: 44px; font-weight: 500; color: var(--dim); }
+  .cover .names { margin-top: 26px; font-size: 32px; font-weight: 700; }
+  .cover .names i { font-style: normal; color: var(--dim); font-weight: 400; padding: 0 12px; }
+  /* cover entrance: the cans pop out of the folder and fan open */
+  .slide.active .can { animation: popOut .85s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * .07s); }
+  @keyframes popOut { 0% { transform: translate(0, 300px) rotate(0) scale(.7); } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+  .slide.active.cover h1, .slide.active.cover .sub, .slide.active.cover .names { animation: rise .7s var(--ease-out) both; }
+  .slide.active.cover .sub { animation-delay: .08s; } .slide.active.cover .names { animation-delay: .16s; }
 
-  /* ---------- 2 · Inspiration ---------- */
-  .insp { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 40px; padding-top: 80px; }
-  .insp h2 { font-size: 58px; }
-  .folio { margin: 0; padding: 22px; border: 1px solid var(--line); border-radius: 30px; background: var(--cell); }
-  .folio img { display: block; height: 600px; width: auto; border-radius: 18px; }
-  .meta { display: flex; gap: 0; justify-content: center; }
-  .meta > div { padding: 0 56px; display: flex; flex-direction: column; gap: 6px; }
-  .meta > div + div { border-inline-start: 1px solid var(--line); }
-  .meta dt { font-size: 24px; font-weight: 700; color: var(--acc); letter-spacing: .02em; }
-  .meta dd { margin: 0; font-size: 34px; font-weight: 700; }
-  .meta dd small { display: block; font-size: 24px; font-weight: 400; color: var(--dim); margin-top: 4px; }
+  /* ---------- CASE ---------- */
+  .case { display: grid; grid-template-columns: 760px 1fr; gap: 88px; padding: 120px 120px 104px; }
+  .case .text { display: flex; flex-direction: column; gap: 30px; min-width: 0; }
+  .brand { display: flex; align-items: center; gap: 20px; }
+  .brand .logo { display: block; width: auto; height: 76px; }
+  .brand .with { font-family: "Inter", sans-serif; font-size: 34px; font-weight: 700; direction: ltr; }
+  .brand .tag { font-size: 24px; font-weight: 700; padding: 8px 20px; border-radius: 999px; border: 2px solid currentColor; color: var(--mon-ink); }
+  .case h1 { direction: ltr; text-align: left; line-height: .96; font-family: 'Anton', sans-serif; font-weight: 400; font-size: 112px; text-transform: uppercase; letter-spacing: .005em; }
+  .case h1 b { font-weight: 400; color: var(--mon-ink); }
+  .case .slogan { direction: ltr; text-align: left; font-family: 'Inter', sans-serif; font-size: 38px; font-weight: 600; color: var(--dim); margin-top: -14px; }
+  .rows { display: flex; flex-direction: column; gap: 22px; }
+  .rows > .row { display: grid; grid-template-columns: 148px 1fr; gap: 20px; align-items: baseline; padding-top: 20px; border-top: 2px solid var(--line); }
+  .rows > .row small { font-size: 26px; font-weight: 800; color: var(--mon-ink); }
+  .rows > .row p { font-size: 32px; line-height: 1.38; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding-top: 20px; border-top: 2px solid var(--line); }
+  .stats b { display: block; font-family: 'Inter', sans-serif; font-size: 52px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; direction: ltr; text-align: right; }
+  .stats b.hi { color: var(--mon-ink); }
+  .stats span { font-size: 24px; color: var(--dim); }
+  .note { font-size: 24px; color: var(--dim); }
+  .visual { position: relative; }
+  .demo { position: absolute; top: 18px; left: 0; font-size: 24px; font-weight: 500; color: var(--dim); }
+  .shot { position: absolute; display: block; object-fit: cover; border-radius: 28px; box-shadow: 0 30px 60px oklch(22% .02 70 / .16), 0 0 0 1px oklch(22% .02 70 / .06); }
+  .slide.active .visual > * { animation: rise .6s var(--ease-out) both; }
+  .slide.active .visual > *:nth-child(3) { animation-delay: .12s; }
+  .cap { position: absolute; font-size: 26px; font-weight: 500; color: var(--dim); text-align: center; }
+  .cap b { color: var(--mon-ink); }
 
-  /* ---------- 3 / 4 · Ideas ---------- */
-  .idea { display: grid; grid-template-columns: 1fr 480px 1fr; grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 64px; padding-top: 80px; }
-  .idea > header { grid-column: 1 / -1; }
-  .steps { grid-column: 1; grid-row: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: 34px; counter-reset: s; }
-  .steps li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; gap: 22px; align-items: start; font-size: 32px; line-height: 1.38; }
-  .steps li::before { content: counter(s); font-family: 'Anton', sans-serif; font-size: 48px; line-height: 1; color: var(--acc); text-align: center; padding-top: 2px; }
-  .steps b { font-weight: 700; }
-  .why { grid-column: 3; grid-row: 2; align-self: center; background: var(--cell); border-radius: 28px; padding: 44px 44px 48px; display: flex; flex-direction: column; gap: 22px; }
-  .why h3 { font-size: 30px; font-weight: 700; color: var(--acc); }
-  .why p { font-size: 32px; line-height: 1.42; }
-  .why .src { margin-top: 6px; }
+  /* ad case */
+  .ad .main { right: 0; top: 88px; width: 520px; height: 693px; }
+  .ad .grid { left: 0; top: 330px; width: 300px; height: 300px; }
+
+  /* phones on paper */
+  .visual .phone { position: absolute; }
+  .move1 .phone { right: 120px; top: 70px; }
+  .move2 .story { right: 0; top: 70px; }
+  .move2 .phone { left: 0; top: 70px; }
+  .move2 .arrow { position: absolute; left: 50%; top: 380px; margin-left: -32px; color: var(--mon-ink); }
+  .move2 .cap.c-a { right: 0; width: 330px; top: 716px; }
+  .move2 .cap.c-b { left: 0; width: 380px; top: 836px; }
 
   /* phone mockup */
   .phone { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; position: relative; width: 380px; height: 740px; border-radius: 64px; background: oklch(8% 0.005 150); padding: 16px; box-sizing: border-box;
@@ -89,16 +112,6 @@
   .mapp .row { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 6px 14px; font-size: 17px; }
   .mapp .row img { width: 16px; height: auto; justify-self: center; }
   .mapp .row em { font-style: normal; color: var(--dim); font-size: 15px; }
-  /* slide 4 compare */
-  .idea .compare { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: 330px 64px 330px; grid-template-rows: 1fr auto; column-gap: 40px; row-gap: 20px; align-items: center; justify-content: center; }
-  .compare .today { margin: 0; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 18px; align-self: start; }
-  .compare .today img { width: 330px; height: 620px; object-fit: cover; object-position: top; border-radius: 40px; outline: 2px solid oklch(34% 0.01 150); outline-offset: -2px; }
-  .compare figcaption, .compare .with { font-size: 26px; line-height: 1.35; text-align: center; }
-  .compare .with { grid-column: 3; grid-row: 2; }
-  .compare b { color: var(--acc); }
-  .compare .arrow { color: var(--acc); display: grid; place-items: center; }
-  .compare .phone { grid-column: 3; grid-row: 1; height: 620px; width: 330px; }
-  .compare .mock-label { top: -44px; }
   /* instagram story editor (mirrors the real IG layout) */
   .igs { position: relative; width: 330px; height: 620px; border-radius: 40px; overflow: hidden; background: #000; outline: 2px solid oklch(34% 0.01 150); outline-offset: -2px; font-family: 'Heebo', sans-serif; direction: ltr; }
   .igs .bg { position: absolute; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); object-fit: cover; object-position: 50% 35%; border-radius: 0 0 22px 22px; }
@@ -177,50 +190,73 @@
   .finder .result { display: flex; flex-direction: column; gap: 4px; background: oklch(24% 0.01 150); border-radius: 16px; padding: 14px 16px; }
   .finder .result b { font-size: 21px; color: var(--acc); }
   .finder .result span { font-size: 17px; color: var(--dim); }
+
+  /* mockups keep their own dark-screen palette */
+  .screen, .igs { --dim: oklch(74% 0.01 150); --acc: var(--mon); color: oklch(96% 0.005 150); }
+  .move2 .screen, .move2 .igs { --acc: oklch(82% 0.13 215); }
+  .visual .phone { box-shadow: 0 0 0 2px oklch(34% 0.01 150), 0 30px 60px oklch(22% .02 70 / .25); }
+  .igs { outline: none; box-shadow: 0 30px 60px oklch(22% .02 70 / .25), 0 0 0 1px oklch(22% .02 70 / .06); }
+
+  @media (prefers-reduced-motion: reduce) { .slide.active * { animation: none !important; } }
+  aside.notes { display: none; }
 </style>
 </head>
 <body>
-<div class="deck-viewport"><div class="deck-stage">
+<div class="deck-viewport">
+<div class="deck-stage">
 
-<!-- 1 · Names -->
+<!-- 1 · COVER -->
 <section class="slide cover">
-  <span class="fridge" style="right:0"></span><span class="fridge" style="left:0"></span>
-  <p class="pair enter e-zoom"><span class="en">MONSTER ENERGY</span> · חדשנות במובייל ובסושיאל</p>
-  <h1 class="display en enter e-zoom">Expand your <span class="acc">taste</span></h1>
-  <p class="line enter e-zoom">מוצאים את הטעם הבא של מונסטר ליד הבית, ומקבלים לכל טעם את הפסקול שלו.</p>
-  <p class="who enter e-zoom">מגישים: <b>[שם] · [שם] · [שם]</b><br>חדשנות בפרסום</p>
-  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו עושים מזה שני מהלכים: אפליקציה שמראה אילו טעמים נמכרים לידך, ופיצ׳ר באינסטגרם שנותן לכל טעם פסקול. </aside>
+  <div class="folder" aria-hidden="true">
+    <div class="back"></div>
+    <img class="can c1" style="--i:0" src="assets/can-ultra-violet.png" alt="">
+    <img class="can c2" style="--i:1" src="assets/can-ultra-paradise.png" alt="">
+    <img class="can c3" style="--i:2" src="assets/can-ultra-blue.png" alt="">
+    <img class="can c4" style="--i:3" src="assets/can-ultra-rosa.png" alt="">
+    <img class="can c5" style="--i:4" src="assets/can-ultra-sunrise.png" alt="">
+    <div class="front"><img src="assets/monster-claw-green.png" alt=""><span>02 מהלכים · <span class="en">2026</span></span></div>
+  </div>
+  <h1>Expand your <b>taste</b></h1>
+  <p class="sub">מונסטר · חדשנות בפרסום</p>
+  <p class="names">אלעד רז <i>·</i> אלדר ביכלר</p>
+  <aside class="notes">שלום, אנחנו אלעד ואלדר. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו עושים מזה שני מהלכים: אפליקציה שמראה אילו טעמים נמכרים לידך, ופיצ׳ר באינסטגרם שנותן לכל טעם פסקול.</aside>
 </section>
 
-<!-- 2 · Original ad + USP (portfolio) -->
-<section class="slide insp" style="--acc: var(--green)">
-  <h2 class="enter e-zoom">מונסטר מוכרת מגוון: <span class="acc">כל צבע הוא טעם</span></h2>
-  <figure class="folio enter e-zoom" style="--d:1">
-    <img src="assets/all-flavors-ad.png" alt="מודעה: פחיות מונסטר בטעמים וצבעים שונים מתפוצצות סביב Juiced Mango Loco">
-  </figure>
-  <dl class="meta enter e-zoom" style="--d:2">
-    <div><dt>מותג</dt><dd class="en">Monster Energy</dd></div>
-    <div><dt>המסר</dt><dd>מגוון של טעמים וצבעים</dd></div>
-    <div><dt>USP</dt><dd><span class="en">150–300</span> טעמים<small>הנחת עבודה · ויקיפדיה: מעל 300</small></dd></div>
-  </dl>
-  <aside class="notes">המודעה שבחרנו מציגה את כל הפחיות, כל הטעמים וכל הצבעים, בפריים אחד. המסר שלה הוא מגוון: מונסטר היא לא טעם אחד, אלא עשרות ומאות טעמים, ולכל אחד צבע ואופי משלו. לפי הנחת העבודה שלנו היו למונסטר בין 150 ל-300 טעמים לאורך השנים. זה ה-USP שעליו בנינו את שני המהלכים.</aside>
+<!-- 2 · ORIGINAL AD -->
+<section class="slide case ad">
+  <div class="text">
+    <div class="brand"><img class="logo" src="assets/monster-claw-green.png" alt="Monster Energy"><span class="with">Monster Energy</span><span class="tag">המודעה המקורית</span></div>
+    <h1>Every color,<br><b>a flavor.</b></h1>
+    <div class="rows">
+      <div class="row"><small>מסר</small><p>מגוון: כל הטעמים וכל הצבעים בפריים אחד.</p></div>
+      <div class="row"><small><span class="en">USP</span></small><p>בין <span class="en">150</span> ל-<span class="en">300</span> טעמים לאורך השנים, ולכל אחד צבע ואופי משלו.</p></div>
+      <div class="row"><small>מה לקחנו</small><p>אם יש כל כך הרבה טעמים, צריך לעזור לאנשים למצוא אותם ולהרגיש אותם.</p></div>
+    </div>
+    <p class="note">הנחת עבודה. ויקיפדיה מציינת מעל <span class="en">300</span> טעמים (מרץ <span class="en">2026</span>) · מקור המודעה: [להשלים]</p>
+  </div>
+  <div class="visual">
+    <img class="shot main" src="assets/all-flavors-ad.png" alt="מודעה: פחיות מונסטר בטעמים וצבעים שונים מתפוצצות סביב Juiced Mango Loco">
+    <img class="shot grid" src="assets/monster-can-grid.png" alt="עשרות פחיות מונסטר בטעמים שונים">
+  </div>
+  <p class="count"><b>2</b> / 4</p>
+  <aside class="notes">המודעה שבחרנו מציגה את כל הפחיות, כל הטעמים וכל הצבעים, בפריים אחד. המסר שלה הוא מגוון. לפי הנחת העבודה שלנו היו למונסטר בין 150 ל-300 טעמים לאורך השנים, ולכל אחד צבע ואופי משלו. מה שלקחנו מזה: כשיש כל כך הרבה טעמים, צריך לעזור לאנשים למצוא אותם ולהרגיש אותם. משם יצאו שני המהלכים.</aside>
 </section>
 
-<!-- 3 · Move 1: local flavour finder app, Monster theme -->
-<section class="slide idea" style="--acc: var(--green)">
-  <header class="enter e-slide">
-    <p class="kicker">מהלך 1 · אפליקציית <span class="en">Expand your taste</span></p>
-    <h2>בוחרים טעם, ורואים איפה הוא נמכר הכי קרוב אליכם</h2>
-  </header>
-
-  <ol class="steps enter e-slide" style="--d:1">
-    <li><span><b>המפה מראה אילו טעמים הגיעו לאזור שלכם,</b> לפי נתוני ההפצה של מונסטר.</span></li>
-    <li><span><b>בוחרים טעם</b> שעוד לא טעמתם.</span></li>
-    <li><span><b>מקבלים את נקודת המכירה הקרובה</b> והולכים לקנות.</span></li>
-  </ol>
-
-  <div class="phone enter e-slide" style="--d:1">
-    <span class="tag mock-label">הדמיה</span>
+<!-- 3 · MOVE 1 -->
+<section class="slide case move1">
+  <div class="text">
+    <div class="brand"><img class="logo" src="assets/monster-claw-green.png" alt="Monster Energy"><span class="tag">מהלך 1 · אפליקציה</span></div>
+    <h1>Find your<br><b>next flavor.</b></h1>
+    <div class="rows">
+      <div class="row"><small>מסר</small><p>הטעם הבא שלכם נמצא במרחק הליכה.</p></div>
+      <div class="row"><small>מטרה</small><p>להפוך את המגוון לחיפוש בשכונה, ולהביא אנשים לנסות טעם חדש.</p></div>
+      <div class="row"><small>הרעיון</small><p>אפליקציית <span class="en">Expand your taste</span> מראה על מפה אילו טעמים הגיעו לאזור שלכם, לפי נתוני ההפצה. בוחרים טעם, ומקבלים את נקודת המכירה הקרובה.</p></div>
+    </div>
+    <p class="note">הנחת עבודה: מונסטר והמפיצים משתפים נתוני הפצה. הטעמים והמרחקים בהדמיה לדוגמה</p>
+  </div>
+  <div class="visual">
+    <span class="demo">הדמיית קונספט</span>
+  <div class="phone">
     <div class="screen mapp">
       <img class="logo" src="assets/monster-claw-green.png" alt="Monster Energy">
       <p class="f-title">Expand your <b>taste</b></p>
@@ -242,25 +278,26 @@
     </div>
   </div>
 
-  <div class="why enter e-slide" style="--d:2">
-    <h3>למה זה עובד</h3>
-    <p>המגוון הופך לחיפוש בשכונה: הטעם הבא שלכם נמצא במרחק הליכה.</p>
-    <p class="src">הנחת עבודה: מונסטר והמפיצים משתפים נתוני הפצה. המפה והמרחק לדוגמה</p>
   </div>
-
+  <p class="count"><b>3</b> / 4</p>
   <aside class="notes">המהלך הראשון הוא אפליקציה בשם Expand your taste, בעיצוב של מונסטר. פותחים אותה, ורואים על מפה אילו טעמים של מונסטר הגיעו לאזור שבו אתם נמצאים, לפי נתוני ההפצה. בוחרים טעם שעוד לא טעמתם, והאפליקציה מראה את נקודת המכירה הכי קרובה. כך המגוון הופך לחיפוש בשכונה: הטעם הבא נמצא במרחק הליכה. הנחת העבודה היא שמונסטר והמפיצים משתפים את נתוני ההפצה.</aside>
 </section>
 
-<!-- 4 · Move 2: Instagram story music, matched to your can -->
-<section class="slide idea" style="--acc: var(--cyan)">
-  <header class="enter e-zoom">
-    <p class="kicker">מהלך 2 · <span class="en">Suggested audio</span> באינסטגרם</p>
-    <h2>אינסטגרם כבר מציע שיר לכל סטורי. נכוונן אותו לטעם</h2>
-  </header>
-
-  <div class="compare enter e-zoom" style="--d:1">
-    <figure class="today" style="position:relative">
-      <span class="tag mock-label">הדמיה</span>
+<!-- 4 · MOVE 2 -->
+<section class="slide case move2">
+  <div class="text">
+    <div class="brand"><img class="logo" src="assets/monster-claw-green.png" alt="Monster Energy"><span class="with">× Instagram</span><span class="tag">מהלך 2 · <span class="en">Suggested audio</span></span></div>
+    <h1>Hear your<br><b>flavor.</b></h1>
+    <div class="rows">
+      <div class="row"><small>מסר</small><p>לכל טעם יש פסקול.</p></div>
+      <div class="row"><small>מטרה</small><p>להכניס את מגוון הטעמים לרגע שבו אנשים כבר מעלים סטורי עם הפחית.</p></div>
+      <div class="row"><small>הרעיון</small><p>אינסטגרם כבר מציע שיר לכל סטורי. מכווננים את ההצעה: כשבתמונה יש פחית מונסטר, השירים המוצעים מתאימים לאופי של הטעם.</p></div>
+    </div>
+    <p class="note">הפיצ׳ר קיים היום. הכיוונון בשיתוף <span class="en">Instagram</span> הוא הנחת עבודה</p>
+  </div>
+  <div class="visual">
+    <span class="demo">הדמיית קונספט</span>
+    <div class="story">
       <div class="igs">
         <img class="bg" src="assets/story-photo-ultra-blue.jpg" alt="סטורי: יד מחזיקה פחית Ultra Blue">
         <span class="x">×</span>
@@ -271,11 +308,9 @@
         <p class="cap">Add a caption...</p>
         <div class="bar"><span><i class="ring"></i>Your story</span><span><i class="cf"><svg viewBox="0 0 24 24" width="9" height="9"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="white"/></svg></i>Close Friends</span><u><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 5l7 7-7 7" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></u></div>
       </div>
-      <figcaption><b>1.</b> אינסטגרם מזהה את הפחית ומציע שיר</figcaption>
-    </figure>
+    </div>
     <span class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" width="64" height="32"><path d="M60 16 H6 M18 4 L6 16 L18 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-  <div class="phone enter e-zoom" style="--d:1">
-    <span class="tag mock-label">הדמיה</span>
+  <div class="phone">
     <div class="screen igm">
       <img class="thumb" src="assets/story-photo-ultra-blue.jpg" alt="סטורי: יד מחזיקה פחית Ultra Blue">
       <div class="sheet">
@@ -290,20 +325,15 @@
     </div>
   </div>
 
-  <p class="with"><b>2.</b> כל השירים המוצעים מתאימים לטעם</p>
+    <p class="cap c-a"><b>1.</b> מזהה את הפחית ומציע שיר</p>
+    <p class="cap c-b"><b>2.</b> כל השירים מתאימים לטעם</p>
   </div>
-
-  <div class="why enter e-zoom" style="--d:2">
-    <h3>למה זה עובד</h3>
-    <p>לא בונים פיצ׳ר חדש. מכווננים את ה-<span class="en">Suggested audio</span> מול אינסטגרם: כשבתמונה יש פחית מונסטר, השיר המוצע מתאים לאופי של הטעם.</p>
-    <p class="src">הכיוונון בשיתוף <span class="en">Instagram</span> הוא הנחת עבודה</p>
-  </div>
-
-  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. הפיצ׳ר כבר קיים: כשמעלים סטורי, אינסטגרם מציע שיר אוטומטית, Suggested audio. בהדמיה מימין, אינסטגרם מזהה את פחית ה-Ultra Blue ומציע שיר שמתאים לה, ובהדמיה במרכז כל רשימת ה-For you מותאמת לטעם. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
+  <p class="count"><b>4</b> / 4</p>
+  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. הפיצ׳ר כבר קיים: כשמעלים סטורי, אינסטגרם מציע שיר אוטומטית, Suggested audio. אנחנו לא בונים פיצ׳ר חדש, אלא מכווננים את ההמלצה מול אינסטגרם. בהדמיה מימין, אינסטגרם מזהה את פחית ה-Ultra Blue ומציע את Location של Khalid. משמאל, כל רשימת ה-For you מותאמת לטעם: אולטרה בלו מקבל שירים רגועים.</aside>
 </section>
 
-</div></div>
-<div class="notes-panel" aria-live="polite"></div><div class="deck-count"></div>
+</div>
+</div>
 <script src="../_engine.js"></script>
 </body>
 </html>
