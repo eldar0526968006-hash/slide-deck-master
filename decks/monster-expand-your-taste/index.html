@@ -90,16 +90,16 @@
   .track span::before, .track span::after { content: ''; height: 12px; border-radius: 6px; background: oklch(36% 0.01 150); width: var(--w, 80%); }
   .track span::after { width: calc(var(--w, 80%) * .55); background: oklch(27% 0.01 150); }
 
-  /* AR camera screen */
-  .cam { position: absolute; inset: 0; background: radial-gradient(420px 520px at 50% 56%, color-mix(in oklch, var(--acc) 26%, oklch(13% 0.01 230)), oklch(9% 0.005 230) 75%); }
-  .cam svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
-  .cam .rail { position: absolute; right: 14px; bottom: 190px; display: flex; flex-direction: column; gap: 22px; align-items: center; }
-  .cam .rail i { width: 40px; height: 40px; border-radius: 50%; background: oklch(100% 0 0 / .22); }
-  .cam .caption { position: absolute; left: 22px; right: 70px; bottom: 150px; font: 700 21px/1.3 'Heebo', sans-serif; color: white; }
-  .cam .sticker { position: absolute; left: 22px; bottom: 96px; display: inline-flex; align-items: center; gap: 10px; background: white; color: oklch(14% 0.01 150); font: 700 18px/1 'Heebo', sans-serif; padding: 11px 16px; border-radius: 12px; }
-  .cam .sticker b { width: 18px; height: 18px; border-radius: 50%; background: var(--acc); }
-  .cam .rec { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 0; }
-  .cam .fx { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); font: 700 17px/1 'Heebo', sans-serif; color: white; background: oklch(0% 0 0 / .45); padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+  /* flavour finder screen */
+  .finder { padding: 56px 22px 0; display: flex; flex-direction: column; gap: 18px; font-family: 'Heebo', sans-serif; }
+  .finder .f-title { font-family: 'Anton', sans-serif; font-size: 34px; text-transform: uppercase; letter-spacing: .02em; }
+  .finder .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .finder .chips span { font-size: 16px; font-weight: 700; padding: 7px 12px; border-radius: 999px; background: oklch(26% 0.01 150); color: var(--dim); }
+  .finder .chips .on { background: var(--acc); color: oklch(14% 0.01 150); }
+  .finder .map { width: 100%; height: auto; display: block; }
+  .finder .result { display: flex; flex-direction: column; gap: 4px; background: oklch(24% 0.01 150); border-radius: 16px; padding: 14px 16px; }
+  .finder .result b { font-size: 21px; color: var(--acc); }
+  .finder .result span { font-size: 17px; color: var(--dim); }
 </style>
 </head>
 <body>
@@ -110,9 +110,9 @@
   <span class="fridge" style="right:0"></span><span class="fridge" style="left:0"></span>
   <p class="pair enter e-zoom"><span class="en">MONSTER ENERGY</span> × אפליקציות מוזיקה</p>
   <h1 class="display en enter e-zoom">Expand your <span class="acc">taste</span></h1>
-  <p class="line enter e-zoom">כל טעם של מונסטר הוא ז׳אנר. מרחיבים את הטעם בפה, ואת הטעם באוזניים.</p>
+  <p class="line enter e-zoom">אפליקציה אחת, שני פיצ׳רים: כל טעם של מונסטר הוא ז׳אנר. מרחיבים את הטעם בפה, ואת הטעם באוזניים.</p>
   <p class="who enter e-zoom">מגישים: <b>[שם] · [שם] · [שם]</b><br>חדשנות בפרסום</p>
-  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו הופכים כל טעם לסוג מוזיקה. כך מי שמרחיב את הטעם המוזיקלי שלו, מרחיב גם את הטעמים שהוא שותה.</aside>
+  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו בונים אפליקציה שהופכת כל טעם לסוג מוזיקה. כך מי שמרחיב את הטעם המוזיקלי שלו, מרחיב גם את הטעמים שהוא שותה.</aside>
 </section>
 
 <!-- 2 · Inspiration ad + brand message -->
@@ -121,11 +121,11 @@
 
   <div class="msg enter e-rise" style="--d:1">
     <div>
-      <p class="kicker">המסר של המותג</p>
-      <p class="big display en">Unleash the Beast</p>
+      <p class="kicker">המסר: מגוון</p>
+      <p class="big display en">300+ flavors</p>
     </div>
-    <p class="body"><b class="acc">300+</b> טעמים תחת מותג אחד, ולכל אחד צבע משלו. ה-USP שלנו הוא המגוון.</p>
-    <p class="src">מקורות: סלוגן, <span class="en">monsterenergy.com</span> · מספר הטעמים, ויקיפדיה (מרץ 2026)</p>
+    <p class="body">מעל 300 טעמים תחת מותג אחד, ולכל אחד צבע ואופי משלו. המגוון הוא ה-USP שלנו.</p>
+    <p class="src">מקור: ויקיפדיה, ערך Monster Energy (נכון למרץ 2026)</p>
   </div>
 
   <figure class="shot ad enter e-rise" style="--d:1">
@@ -138,20 +138,20 @@
     <figcaption><b>הטרנד שהצית אותנו:</b> <span class="en">“What Monster flavour you get says about you”</span><br><span class="src">טיקטוק · חשבון: [להשלים]</span></figcaption>
   </figure>
 
-  <aside class="notes">ההשראה שלנו מגיעה משני מקומות. הראשון הוא המודעה: כל הפחיות, כל הצבעים, בפריים אחד. מונסטר מוכרת מגוון, ויש לה מעל 300 טעמים בעולם. השני הוא טרנד בטיקטוק, שבו אנשים מסבירים מה הטעם שאתה בוחר אומר עליך. לקחנו את שני הדברים יחד: אם הטעם אומר משהו עליך, הוא יכול להגיד גם איזו מוזיקה אתה שומע. ומשם מגיע הסלוגן של מונסטר, Unleash the Beast: כל טעם משחרר חיה אחרת.</aside>
+  <aside class="notes">ההשראה שלנו מגיעה משני מקומות. הראשון הוא המודעה: כל הפחיות, כל הצבעים, בפריים אחד. מונסטר מוכרת מגוון, ויש לה מעל 300 טעמים בעולם. השני הוא טרנד בטיקטוק, שבו אנשים מסבירים מה הטעם שאתה בוחר אומר עליך. לקחנו את שני הדברים יחד: אם הטעם אומר משהו עליך, הוא יכול להגיד גם איזו מוזיקה אתה שומע. מכאן השם של המהלך, Expand your taste: מרחיבים את הטעם המוזיקלי, ובדרך מרחיבים גם את הטעמים שאתה שותה.</aside>
 </section>
 
-<!-- 3 · Idea 1: scan -> random playlist -->
+<!-- 3 · App feature 1: scan a real can -> unique random playlist -->
 <section class="slide idea" style="--acc: var(--violet)">
   <header class="enter e-slide">
-    <p class="kicker">רעיון 1 · סריקה לאפליקציית מוזיקה</p>
-    <h2>סורקים פחית, ומקבלים פלייליסט שעוד לא שמעתם</h2>
+    <p class="kicker">אפליקציית <span class="en">Expand your taste</span> · פיצ׳ר 1: סריקה</p>
+    <h2>סורקים פחית אמיתית, ומקבלים פלייליסט שרק לכם יש</h2>
   </header>
 
   <ol class="steps enter e-slide" style="--d:1">
-    <li><span><b>סורקים את הפחית</b> עם הטלפון, ונפתח <span class="en">Spotify</span> או <span class="en">Apple Music</span>.</span></li>
-    <li><span><b>הטעם בוחר ז׳אנר.</b> סגול לפופ אלקטרוני, ירוק לרוק. כל צבע הוא סגנון.</span></li>
-    <li><span><b>הפלייליסט אקראי</b> מתוך מאגר. אותה פחית בפעם הבאה תיתן רשימה אחרת.</span></li>
+    <li><span><b>סורקים את הפחית</b> באפליקציה. רק פחית אמיתית, ביד, פותחת את המוזיקה.</span></li>
+    <li><span><b>האופי של הטעם בוחר ז׳אנר.</b> סגול לפופ אלקטרוני, ירוק לרוק.</span></li>
+    <li><span><b>פלייליסט אקראי וייחודי</b> נשמר אצלכם ב-<span class="en">Spotify</span> או ב-<span class="en">Apple Music</span>. כל סריקה, רשימה אחרת.</span></li>
   </ol>
 
   <div class="phone enter e-slide" style="--d:1">
@@ -161,8 +161,8 @@
         <svg width="100" height="200" viewBox="0 0 120 230" aria-hidden="true"><rect x="6" y="10" width="108" height="214" rx="16" fill="oklch(52% 0.22 305)"/><rect x="14" y="2" width="92" height="16" rx="7" fill="oklch(80% 0.02 305)"/><text x="60" y="122" text-anchor="middle" font-family="Anton" font-size="23" fill="white">ULTRA</text><text x="60" y="150" text-anchor="middle" font-family="Anton" font-size="23" fill="white">VIOLET</text></svg>
       </div>
       <p class="pl-title">Ultra Violet Mix #07</p>
-      <p class="pl-sub">Electro-Pop · Shuffled for this can</p>
-      <div class="ctrl"><span class="shuffle">New mix every scan</span><span class="play"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M3 2l19 11L3 24z" fill="oklch(14% 0.01 150)"/></svg></span></div>
+      <p class="pl-sub">Electro-Pop · Unlocked by your can</p>
+      <div class="ctrl"><span class="shuffle">Only 1 like it</span><span class="play"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M3 2l19 11L3 24z" fill="oklch(14% 0.01 150)"/></svg></span></div>
       <div class="track"><i></i><span style="--w:86%"></span></div>
       <div class="track"><i></i><span style="--w:70%"></span></div>
       <div class="track"><i></i><span style="--w:92%"></span></div>
@@ -172,70 +172,51 @@
 
   <div class="why enter e-slide" style="--d:2">
     <h3>למה זה עובד</h3>
-    <p>כל סריקה היא הפתעה, אז יש סיבה לחזור. ומי שרוצה ז׳אנר חדש, צריך לטעום טעם חדש.</p>
+    <p>את הפלייליסט אי אפשר למצוא ברשת, רק לפתוח עם פחית. וכל סריקה שונה, אז יש סיבה לקנות שוב, ולנסות טעם חדש.</p>
     <p class="src">שיוך הצבעים לז׳אנרים הוא דוגמה להמחשה</p>
   </div>
 
-  <aside class="notes">רעיון ראשון. על כל פחית יש קוד. סורקים אותו, ונפתח פלייליסט ב-Spotify או ב-Apple Music. הטעם קובע את הז׳אנר: הסגול, למשל, הוא פופ אלקטרוני. החידוש הוא שהפלייליסט נבחר באקראי מתוך מאגר גדול, כך שגם אם תקנה שוב את אותו טעם, תקבל רשימה אחרת. זה נותן סיבה לחזור ולסרוק, וגם סיבה לנסות טעם אחר כדי לגלות ז׳אנר אחר. זה ה-Expand your taste.</aside>
+  <aside class="notes">האפליקציה שלנו נקראת Expand your taste, ויש בה שני פיצ׳רים. הראשון: סורקים פחית מונסטר. רק פחית אמיתית, ביד, פותחת את המוזיקה. האופי של הטעם קובע את הז׳אנר, למשל הסגול הוא פופ אלקטרוני, ומתקבל פלייליסט אקראי וייחודי שנשמר ב-Spotify או ב-Apple Music. גם אם תקנה שוב את אותו טעם, תקבל רשימה אחרת. זה נותן סיבה לחזור ולקנות, וסיבה לנסות טעם אחר כדי לגלות ז׳אנר אחר.</aside>
 </section>
 
-<!-- 4 · Idea 2: AR effect inside TikTok / Instagram -->
+<!-- 4 · App feature 2: pick a flavour -> nearest point of sale -->
 <section class="slide idea" style="--acc: var(--cyan)">
   <header class="enter e-zoom">
-    <p class="kicker">רעיון 2 · אפקט <span class="en">AR</span> בטיקטוק ובאינסטגרם</p>
-    <h2>מכוונים את המצלמה לפחית, ואמן וירטואלי יוצא ממנה</h2>
+    <p class="kicker">אפליקציית <span class="en">Expand your taste</span> · פיצ׳ר 2: איתור טעם</p>
+    <h2>בוחרים טעם חדש, ורואים איפה הוא נמכר הכי קרוב</h2>
   </header>
 
   <ol class="steps enter e-zoom" style="--d:1">
-    <li><span><b>פותחים את האפקט של מונסטר</b> בטיקטוק או באינסטגרם ומכוונים לפחית.</span></li>
-    <li><span><b>אמן וירטואלי בצבע הטעם</b> קם מהפחית ומופיע בשיר של הז׳אנר שלה.</span></li>
-    <li><span><b>מצלמים ומשתפים</b> בפורמט של הטרנד. הסרטון נגמר בלינק לפלייליסט.</span></li>
+    <li><span><b>כל הטעמים ברשימה אחת,</b> לכל טעם הצבע, האופי והז׳אנר שלו.</span></li>
+    <li><span><b>בוחרים טעם</b> ומקבלים את נקודת המכירה הקרובה, לפי נתוני ההפצה.</span></li>
+    <li><span><b>מגיעים, קונים וסורקים.</b> טעם חדש פותח ז׳אנר חדש.</span></li>
   </ol>
 
   <div class="phone enter e-zoom" style="--d:1">
     <span class="tag mock-label">הדמיה</span>
-    <div class="screen cam">
-      <svg viewBox="0 0 388 788" aria-hidden="true">
-        <g transform="translate(0 -70)">
-        <!-- light beam from the can -->
-        <path d="M150 590 L60 150 L328 150 L238 590 Z" fill="oklch(82% 0.13 215 / .12)"/>
-        <!-- virtual artist: original figure made of light -->
-        <g fill="none" stroke="oklch(86% 0.12 215)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="194" cy="218" r="38"/>
-          <path d="M150 214 a44 44 0 0 1 88 0"/>
-          <rect x="141" y="206" width="16" height="30" rx="7" fill="oklch(86% 0.12 215)"/>
-          <rect x="231" y="206" width="16" height="30" rx="7" fill="oklch(86% 0.12 215)"/>
-          <path d="M194 258 L194 380"/>
-          <path d="M194 288 L136 250 L112 206"/>
-          <path d="M194 288 L250 330 L284 300"/>
-          <path d="M194 380 L160 470"/>
-          <path d="M194 380 L230 468"/>
+    <div class="screen finder">
+      <p class="f-title">Find your flavor</p>
+      <div class="chips"><span>Ultra Violet</span><span class="on">Ultra Blue</span><span>Mango Loco</span><span>Ultra White</span></div>
+      <svg class="map" viewBox="0 0 340 330" aria-hidden="true">
+        <rect width="340" height="330" rx="18" fill="oklch(21% 0.01 230)"/>
+        <g stroke="oklch(30% 0.01 230)" stroke-width="10" stroke-linecap="round">
+          <path d="M-10 80 L350 120"/><path d="M-10 230 L350 200"/><path d="M90 -10 L120 340"/><path d="M250 -10 L230 340"/>
         </g>
-        <g fill="oklch(86% 0.12 215)"><circle cx="96" cy="300" r="5"/><circle cx="300" cy="240" r="4"/><circle cx="276" cy="420" r="6"/><circle cx="108" cy="420" r="4"/></g>
-        <!-- the can on a table -->
-        <ellipse cx="194" cy="640" rx="96" ry="14" fill="oklch(0% 0 0 / .5)"/>
-        <rect x="150" y="482" width="88" height="156" rx="12" fill="oklch(62% 0.13 215)"/>
-        <rect x="157" y="474" width="74" height="14" rx="6" fill="oklch(85% 0.02 215)"/>
-        <text x="194" y="568" text-anchor="middle" font-family="Anton" font-size="18" fill="white">ULTRA BLUE</text>
-        </g>
-        <!-- record button -->
-        <circle cx="194" cy="748" r="30" fill="none" stroke="white" stroke-width="5"/>
-        <circle cx="194" cy="748" r="21" fill="oklch(62% 0.2 25)"/>
+        <g fill="oklch(46% 0.01 230)"><circle cx="60" cy="160" r="8"/><circle cx="300" cy="60" r="8"/><circle cx="290" cy="290" r="8"/></g>
+        <circle cx="170" cy="170" r="11" fill="white"/><circle cx="170" cy="170" r="24" fill="white" opacity=".15"/>
+        <g transform="translate(236 140)"><path d="M0 0c0 0-22-24-22-40a22 22 0 0 1 44 0c0 16-22 40-22 40z" fill="oklch(82% 0.13 215)"/><circle cx="0" cy="-40" r="8" fill="oklch(14% 0.01 150)"/></g>
       </svg>
-      <span class="fx">Monster · Expand your taste</span>
-      <div class="rail"><i></i><i></i><i></i></div>
-      <p class="caption">What your Monster says about you</p>
-      <span class="sticker"><b></b>Your playlist</span>
+      <div class="result"><b>Ultra Blue</b><span>Nearest store · 6 min walk</span></div>
     </div>
   </div>
 
   <div class="why enter e-zoom" style="--d:2">
     <h3>למה זה עובד</h3>
-    <p>אנשים כבר מצלמים את הטרנד הזה. אנחנו נותנים להם כלי לצלם אותו, וכל סרטון הופך לפרסומת שהם מפיצים בעצמם.</p>
-    <p class="src">האמן הווירטואלי הוא דמות מקורית לשיתוף פעולה, להמחשה</p>
+    <p>סוגר את המעגל: הסקרנות לז׳אנר חדש מביאה לחנות, והסריקה שם פותחת אותו. מרחיבים את הטעם, בשני המובנים.</p>
+    <p class="src">הנחת עבודה: מונסטר והמפיצים משתפים נתוני הפצה. המפה והמרחק לדוגמה</p>
   </div>
 
-  <aside class="notes">רעיון שני, בתוך הרשת החברתית עצמה. מונסטר משיקה אפקט AR בטיקטוק ובאינסטגרם. מכוונים את המצלמה לפחית, ואמן וירטואלי, אווטאר בצבע הטעם, קם מתוכה ומופיע בשיר מהז׳אנר שלה. המשתמש מצלם, והסרטון יוצא אוטומטית בפורמט של הטרנד: What your Monster says about you. בסוף הסרטון יש לינק לפלייליסט מהרעיון הראשון, כך ששני הרעיונות מזינים זה את זה. ותקדים: מונסטר כבר חשפו פחית ב-AR, בהשקה של Ultra Fantasy Ruby Red ב-2024.</aside>
+  <aside class="notes">הפיצ׳ר השני משלים את הראשון. באפליקציה יש רשימה של כל הטעמים, ולכל טעם הצבע, האופי והז׳אנר שלו. בוחרים טעם שעוד לא טעמתם, והאפליקציה מראה, לפי נתוני ההפצה של מונסטר, איפה הוא נמכר הכי קרוב אליכם. מגיעים, קונים, סורקים, ומקבלים ז׳אנר חדש. כך המוזיקה מביאה אנשים לחנות, והחנות מביאה אותם לטעם חדש. הנחת העבודה שלנו היא שמונסטר והמפיצים שלה משתפים את נתוני ההפצה.</aside>
 </section>
 
 </div></div>
