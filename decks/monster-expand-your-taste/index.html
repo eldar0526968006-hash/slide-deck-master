@@ -73,6 +73,16 @@
   .screen { box-sizing: border-box; position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: oklch(17% 0.01 150); direction: ltr; }
   .mock-label { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 
+  /* slide 4 compare */
+  .idea .compare { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: 330px 64px 330px; grid-template-rows: 1fr auto; column-gap: 40px; row-gap: 20px; align-items: center; justify-content: center; }
+  .compare .today { margin: 0; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 18px; align-self: start; }
+  .compare .today img { width: 330px; height: 620px; object-fit: cover; object-position: top; border-radius: 40px; outline: 2px solid oklch(34% 0.01 150); outline-offset: -2px; }
+  .compare figcaption, .compare .with { font-size: 26px; line-height: 1.35; text-align: center; }
+  .compare .with { grid-column: 3; grid-row: 2; }
+  .compare b { color: var(--acc); }
+  .compare .arrow { color: var(--acc); display: grid; place-items: center; }
+  .compare .phone { grid-column: 3; grid-row: 1; height: 620px; width: 330px; }
+  .compare .mock-label { top: -44px; }
   /* instagram story screen */
   .story { font-family: 'Heebo', sans-serif; }
   .story .photo { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
@@ -183,16 +193,16 @@
 <!-- 4 · Move 2: Instagram story music, matched to your can -->
 <section class="slide idea" style="--acc: var(--cyan)">
   <header class="enter e-zoom">
-    <p class="kicker">מהלך 2 · כיוונון השירים המוצעים באינסטגרם</p>
-    <h2>מצלמים את הפחית לסטורי, והשיר המוצע מותאם לטעם</h2>
+    <p class="kicker">מהלך 2 · <span class="en">Suggested audio</span> באינסטגרם</p>
+    <h2>אינסטגרם כבר מציע שיר לכל סטורי. נכוונן אותו לטעם</h2>
   </header>
 
-  <ol class="steps enter e-zoom" style="--d:1">
-    <li><span><b>מצלמים סטורי</b> עם פחית מונסטר ביד.</span></li>
-    <li><span><b>פותחים את סטיקר המוזיקה.</b> ב-<span class="en">For you</span> מחכים שירים שמותאמים לטעם שבתמונה.</span></li>
-    <li><span><b>מוסיפים ומעלים.</b> כל סטורי עם פחית מקבל את הפסקול של הטעם.</span></li>
-  </ol>
-
+  <div class="compare enter e-zoom" style="--d:1">
+    <figure class="today">
+      <img src="assets/instagram-suggested-audio.png" alt="צילום מסך אמיתי מאינסטגרם: סטורי עם Suggested audio">
+      <figcaption><b>היום:</b> שיר מוצע לכל תמונה</figcaption>
+    </figure>
+    <span class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" width="64" height="32"><path d="M60 16 H6 M18 4 L6 16 L18 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <div class="phone enter e-zoom" style="--d:1">
     <span class="tag mock-label">הדמיה</span>
     <div class="screen story">
@@ -217,13 +227,16 @@
     </div>
   </div>
 
-  <div class="why enter e-zoom" style="--d:2">
-    <h3>למה זה עובד</h3>
-    <p>אינסטגרם כבר מציע שיר לכל סטורי. אנחנו מכווננים את ההצעה מול אינסטגרם, כך שפחית מונסטר מקבלת את השיר של הטעם שלה.</p>
-    <p class="src">הנחת עבודה: כיוונון ההמלצות בשיתוף <span class="en">Instagram</span>. מוזיקה בסטורי קיימת מ-2018</p>
+    <p class="with"><b>עם מונסטר:</b> השיר של הטעם</p>
   </div>
 
-  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
+  <div class="why enter e-zoom" style="--d:2">
+    <h3>למה זה עובד</h3>
+    <p>לא בונים פיצ׳ר חדש. מכווננים את ה-<span class="en">Suggested audio</span> מול אינסטגרם: כשבתמונה יש פחית מונסטר, השיר המוצע מתאים לאופי של הטעם.</p>
+    <p class="src">הכיוונון בשיתוף <span class="en">Instagram</span> הוא הנחת עבודה</p>
+  </div>
+
+  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. בצד ימין צילום מסך אמיתי: כשמעלים סטורי, אינסטגרם כבר מציע שיר אוטומטית, Suggested audio. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
 </section>
 
 </div></div>
