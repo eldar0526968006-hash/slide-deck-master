@@ -75,19 +75,19 @@
 
   /* slide 3 Monster-themed app */
   .mapp { background: radial-gradient(260px 200px at 50% 0%, oklch(84% 0.23 135 / .16), transparent 70%), #000; padding: 40px 20px 0; display: flex; flex-direction: column; gap: 12px; font-family: 'Heebo', sans-serif; }
-  .mapp .logo { width: 190px; height: auto; mix-blend-mode: lighten; align-self: center; }
+  .mapp .logo { width: 64px; height: auto; align-self: center; margin-bottom: 14px; }
   .mapp .f-title { font-family: 'Anton', sans-serif; font-size: 32px; text-transform: uppercase; letter-spacing: .02em; text-align: center; line-height: 1; }
   .mapp .f-title b { font-weight: 400; color: var(--acc); }
   .mapp .near { font-size: 15px; color: var(--dim); text-align: center; margin-top: -4px; }
   .mapp .map { width: 100%; height: auto; display: block; }
-  .mapp .result { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; background: oklch(18% 0.01 140); border: 1px solid oklch(84% 0.23 135 / .4); border-radius: 14px; padding: 12px 14px; }
-  .mapp .result i { width: 22px; height: 40px; border-radius: 5px; background: var(--acc); }
+  .mapp .result { display: grid; grid-template-columns: 26px 1fr auto; gap: 12px; align-items: center; background: oklch(18% 0.01 140); border: 1px solid oklch(84% 0.23 135 / .4); border-radius: 14px; padding: 12px 14px; }
+  .mapp .result img { width: 26px; height: auto; }
   .mapp .result span { display: flex; flex-direction: column; gap: 2px; }
   .mapp .result b { font-size: 19px; }
   .mapp .result em { font-style: normal; font-size: 14px; color: var(--dim); }
   .mapp .result u { text-decoration: none; font-family: 'Anton', sans-serif; font-size: 18px; background: var(--acc); color: black; padding: 8px 14px; border-radius: 10px; }
   .mapp .row { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 6px 14px; font-size: 17px; }
-  .mapp .row i { width: 14px; height: 26px; border-radius: 4px; justify-self: center; }
+  .mapp .row img { width: 16px; height: auto; justify-self: center; }
   .mapp .row em { font-style: normal; color: var(--dim); font-size: 15px; }
   /* slide 4 compare */
   .idea .compare { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: 330px 64px 330px; grid-template-rows: 1fr auto; column-gap: 40px; row-gap: 20px; align-items: center; justify-content: center; }
@@ -115,7 +115,7 @@
   .story .song span { display: flex; flex-direction: column; gap: 8px; }
   .story .song span::before, .story .song span::after { content: ''; height: 11px; border-radius: 6px; background: oklch(40% 0.01 150); width: var(--w, 80%); }
   .story .song span::after { width: calc(var(--w, 80%) * .55); background: oklch(28% 0.01 150); }
-  .story .sticker-music { position: absolute; top: 64px; z-index: 1; left: 50%; transform: translateX(-50%) rotate(-4deg); display: grid; grid-template-columns: 40px auto 22px; gap: 10px; align-items: center; background: white; color: oklch(14% 0.01 150); border-radius: 14px; padding: 8px 12px 8px 8px; white-space: nowrap; box-shadow: 0 10px 30px oklch(0% 0 0 / .35); }
+  .story .sticker-music { position: absolute; top: 40px; transform: translateX(-50%) rotate(-4deg) scale(.85) !important; z-index: 1; left: 50%; transform: translateX(-50%) rotate(-4deg); display: grid; grid-template-columns: 40px auto 22px; gap: 10px; align-items: center; background: white; color: oklch(14% 0.01 150); border-radius: 14px; padding: 8px 12px 8px 8px; white-space: nowrap; box-shadow: 0 10px 30px oklch(0% 0 0 / .35); }
   .story .sticker-music i { width: 40px; height: 40px; border-radius: 8px; background: var(--acc); }
   .story .sticker-music span { display: flex; flex-direction: column; font: 700 15px/1.2 'Heebo', sans-serif; }
   .story .sticker-music em { font-style: normal; font-weight: 400; color: oklch(45% 0.01 150); font-size: 13px; }
@@ -123,6 +123,10 @@
   .story .search { background: oklch(26% 0.01 150); border-radius: 10px; padding: 9px 12px; font-size: 14px; color: var(--dim); }
   .story .tabs { display: flex; gap: 18px; font-size: 15px; color: var(--dim); }
   .story .tabs b { color: white; border-bottom: 2px solid white; padding-bottom: 4px; }
+  .story .song span.t { gap: 2px; }
+  .story .song span.t::before, .story .song span.t::after { display: none; }
+  .story .song span.t b { font-size: 16px; color: white; }
+  .story .song span.t small { font-size: 13px; color: var(--dim); }
   .story .song em { font-style: normal; font-size: 22px; font-weight: 700; color: var(--acc); }
   /* flavour finder screen */
   .finder { padding: 56px 22px 0; display: flex; flex-direction: column; gap: 18px; font-family: 'Heebo', sans-serif; }
@@ -179,7 +183,7 @@
   <div class="phone enter e-slide" style="--d:1">
     <span class="tag mock-label">הדמיה</span>
     <div class="screen mapp">
-      <img class="logo" src="assets/monster-logo-crop.png" alt="Monster Energy">
+      <img class="logo" src="assets/monster-claw-green.png" alt="Monster Energy">
       <p class="f-title">Expand your <b>taste</b></p>
       <p class="near">12 flavors near you</p>
       <svg class="map" viewBox="0 0 340 300" aria-hidden="true">
@@ -189,13 +193,13 @@
         </g>
         <g stroke="oklch(22% 0.01 140)" stroke-width="5" fill="none"><path d="M-10 140 L350 140"/><path d="M165 -10 L170 310"/></g>
         <circle cx="168" cy="150" r="22" fill="oklch(84% 0.23 135)" opacity=".18"/><circle cx="168" cy="150" r="9" fill="white"/>
-        <g><circle cx="98" cy="96" r="11" fill="oklch(70% 0.2 305)"/><circle cx="270" cy="70" r="11" fill="oklch(82% 0.13 215)"/><circle cx="60" cy="240" r="11" fill="oklch(92% 0.01 150)"/><circle cx="292" cy="250" r="11" fill="oklch(74% 0.17 55)"/></g>
+        <image href="assets/can-ultra-violet.png" x="86" y="70" width="22" height="55"/><image href="assets/can-ultra-blue.png" x="258" y="42" width="22" height="55"/><image href="assets/can-zero-ultra.png" x="48" y="212" width="22" height="55"/><image href="assets/can-ultra-sunrise.png" x="280" y="222" width="22" height="55"/>
         <g transform="translate(228 196)"><path d="M0 0c0 0-20-22-20-36a20 20 0 0 1 40 0c0 14-20 36-20 36z" fill="oklch(84% 0.23 135)"/><circle cx="0" cy="-36" r="7" fill="black"/></g>
       </svg>
-      <div class="result"><i></i><span><b>Ultra Paradise</b><em>Nearest store · 350 m</em></span><u>GO</u></div>
+      <div class="result"><img src="assets/can-ultra-paradise.png" alt=""><span><b>Ultra Paradise</b><em>Nearest store · 350 m</em></span><u>GO</u></div>
       <p class="near" style="text-align:start;margin-top:6px">More near you</p>
-      <div class="row"><i style="background:oklch(70% 0.2 305)"></i><b>Ultra Violet</b><em>600 m</em></div>
-      <div class="row"><i style="background:oklch(82% 0.13 215)"></i><b>Ultra Blue</b><em>1.1 km</em></div>
+      <div class="row"><img src="assets/can-ultra-violet.png" alt=""><b>Ultra Violet</b><em>600 m</em></div>
+      <div class="row"><img src="assets/can-ultra-blue.png" alt=""><b>Ultra Blue</b><em>1.1 km</em></div>
     </div>
   </div>
 
@@ -228,19 +232,15 @@
       <svg class="photo" viewBox="0 0 348 708" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="348" height="708" fill="oklch(24% 0.03 215)"/>
         <circle cx="174" cy="250" r="170" fill="oklch(40% 0.07 215)" opacity=".5"/>
-        <rect x="128" y="150" width="92" height="172" rx="12" fill="oklch(62% 0.13 215)"/>
-        <rect x="135" y="141" width="78" height="14" rx="6" fill="oklch(85% 0.02 215)"/>
-        <text x="174" y="236" text-anchor="middle" font-family="Anton" font-size="19" fill="white">ULTRA</text>
-        <text x="174" y="260" text-anchor="middle" font-family="Anton" font-size="19" fill="white">BLUE</text>
-        <path d="M88 708 C104 520 124 380 150 318 L198 318 C224 380 244 520 262 708 Z" fill="oklch(58% 0.06 60)" opacity=".85"/>
+        <image href="assets/can-ultra-blue.png" x="128" y="140" width="92" height="231" preserveAspectRatio="xMidYMid meet"/>
+        <path d="M88 708 C104 560 124 440 146 350 L202 350 C224 440 244 560 262 708 Z" fill="oklch(58% 0.06 60)" opacity=".85"/>
       </svg>
-      <div class="sticker-music"><i></i><span><b>Song title</b><em>Artist</em></span><u></u></div>
+      <div class="sticker-music"><i></i><span><b>Location</b><em>Khalid</em></span><u></u></div>
       <div class="sheet">
-        <div class="search">Search music</div>
         <div class="tabs"><b>For you</b><span>Browse</span><span>Saved</span></div>
         <p class="s-head">Matched to your <b>Ultra Blue</b> · Chill</p>
-        <div class="song on"><i></i><span style="--w:78%"></span><em>+</em></div>
-        <div class="song"><i></i><span style="--w:64%"></span><em>+</em></div>
+        <div class="song on"><i></i><span class="t"><b>Location</b><small>Khalid</small></span><em>+</em></div>
+        <div class="song"><i></i><span class="t"><b>Sunflower</b><small>Post Malone, Swae Lee</small></span><em>+</em></div>
       </div>
     </div>
   </div>

@@ -12,4 +12,6 @@ Not data, stated as such on the slides:
 - Slide 4: the feature itself is real (team screenshot). Tuning its suggestions with Instagram so a Monster can gets its flavor's song is a working assumption, labelled on the slide. The "Chill" genre for Ultra Blue is illustrative.
 - Both phone screens are mockups, marked "הדמיה".
 
-Monster logo in the slide 3 mockup: cropped from assets/monster-ultra-lineup-ad.jpg (Monster Ultra lineup ad supplied by the team; source to be filled in).
+Can images (slides 3-4) and the green claw logo (slide 3) are cut from assets/monster-can-grid.png, a product grid supplied by the team (source to be filled in). assets/monster-ultra-lineup-ad.jpg is also from the team, unused.
+
+Songs in the slide 4 mockup are real tracks, titles and artists only, picked by us as examples of a "Chill" match for Ultra Blue: "Location" by Khalid, "Sunflower" by Post Malone and Swae Lee.
