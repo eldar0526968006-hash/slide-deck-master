@@ -115,8 +115,10 @@
   .igm .det2 { font-size: 11px; color: var(--acc); margin: -2px 0 -2px; }
   .igs .cap { position: absolute; left: 16px; bottom: 82px; color: white; font-size: 12px; }
   .igs .bar { position: absolute; left: 8px; right: 8px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr 38px; gap: 6px; align-items: center; }
-  .igs .bar span { background: oklch(26% 0.01 250); color: white; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 10px 0; text-align: center; }
-  .igs .bar u { text-decoration: none; width: 38px; height: 38px; border-radius: 50%; background: oklch(58% 0.2 270); color: white; display: grid; place-items: center; font-size: 18px; }
+  .igs .bar span { background: oklch(24% 0.008 250); color: white; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 8px 0; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .igs .bar .ring { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid white; box-sizing: border-box; }
+  .igs .bar .cf { width: 16px; height: 16px; border-radius: 50%; background: oklch(72% 0.19 150); display: grid; place-items: center; outline: 1.5px solid black; }
+  .igs .bar u { text-decoration: none; width: 38px; height: 38px; border-radius: 50%; background: white; display: grid; place-items: center; }
   /* instagram music picker (mirrors the real IG layout) */
   .igm { background: #000; font-family: 'Heebo', sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 34px; }
   .igm .thumb { width: 128px; height: 210px; object-fit: cover; border-radius: 14px; }
@@ -267,7 +269,7 @@
         <div class="tools"><i>Aa</i><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18V5l11-2v13" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="white" stroke-width="2.2"/><circle cx="17" cy="16" r="3" fill="none" stroke="white" stroke-width="2.2"/></svg></i><i>✦</i></div>
         <p class="detect"><span></span>Monster Ultra Blue detected</p>
         <p class="cap">Add a caption...</p>
-        <div class="bar"><span>Your story</span><span>Close Friends</span><u>→</u></div>
+        <div class="bar"><span><i class="ring"></i>Your story</span><span><i class="cf"><svg viewBox="0 0 24 24" width="9" height="9"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="white"/></svg></i>Close Friends</span><u><svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 5l7 7-7 7" fill="none" stroke="black" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></u></div>
       </div>
       <figcaption><b>1.</b> אינסטגרם מזהה את הפחית ומציע שיר</figcaption>
     </figure>
