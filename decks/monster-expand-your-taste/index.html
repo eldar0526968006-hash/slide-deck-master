@@ -99,6 +99,24 @@
   .compare .arrow { color: var(--acc); display: grid; place-items: center; }
   .compare .phone { grid-column: 3; grid-row: 1; height: 620px; width: 330px; }
   .compare .mock-label { top: -44px; }
+  /* instagram story editor (mirrors the real IG layout) */
+  .igs { position: relative; width: 330px; height: 620px; border-radius: 40px; overflow: hidden; background: #000; outline: 2px solid oklch(34% 0.01 150); outline-offset: -2px; font-family: 'Heebo', sans-serif; direction: ltr; }
+  .igs .bg { position: absolute; inset: 0 0 64px 0; width: 100%; height: calc(100% - 64px); object-fit: cover; object-position: 50% 35%; border-radius: 0 0 22px 22px; }
+  .igs .x { position: absolute; top: 18px; left: 16px; width: 32px; height: 32px; border-radius: 50%; background: oklch(0% 0 0 / .45); color: white; font-size: 24px; line-height: 30px; text-align: center; }
+  .igs .pill { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; background: oklch(0% 0 0 / .55); border-radius: 10px; padding: 5px 12px 5px 5px; white-space: nowrap; }
+  .igs .pill img { width: 28px; height: 28px; border-radius: 5px; }
+  .igs .pill b { color: white; font-size: 13px; }
+  .igs .sug { position: absolute; top: 58px; width: 100%; text-align: center; color: white; font-size: 12px; text-shadow: 0 1px 4px black; }
+  .igs .tools { position: absolute; top: 18px; right: 12px; display: flex; flex-direction: column; gap: 10px; }
+  .igs .tools i { width: 34px; height: 34px; border-radius: 50%; background: oklch(0% 0 0 / .45); color: white; font: 700 14px/34px 'Heebo', sans-serif; font-style: normal; text-align: center; display: grid; place-items: center; }
+  .igs .detect, .igm .det2 { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: white; }
+  .igs .detect { position: absolute; left: 50%; bottom: 150px; transform: translateX(-50%); white-space: nowrap; background: oklch(0% 0 0 / .6); padding: 7px 12px; border-radius: 999px; outline: 1.5px solid var(--acc); }
+  .igs .detect span, .igm .det2 span { width: 8px; height: 8px; border-radius: 50%; background: var(--acc); flex: none; }
+  .igm .det2 { font-size: 11px; color: var(--acc); margin: -2px 0 -2px; }
+  .igs .cap { position: absolute; left: 16px; bottom: 82px; color: white; font-size: 12px; }
+  .igs .bar { position: absolute; left: 8px; right: 8px; bottom: 12px; display: grid; grid-template-columns: 1fr 1fr 38px; gap: 6px; align-items: center; }
+  .igs .bar span { background: oklch(26% 0.01 250); color: white; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 10px 0; text-align: center; }
+  .igs .bar u { text-decoration: none; width: 38px; height: 38px; border-radius: 50%; background: oklch(58% 0.2 270); color: white; display: grid; place-items: center; font-size: 18px; }
   /* instagram music picker (mirrors the real IG layout) */
   .igm { background: #000; font-family: 'Heebo', sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 34px; }
   .igm .thumb { width: 128px; height: 210px; object-fit: cover; border-radius: 14px; }
@@ -239,9 +257,19 @@
   </header>
 
   <div class="compare enter e-zoom" style="--d:1">
-    <figure class="today">
-      <img src="assets/instagram-suggested-audio.png" alt="צילום מסך אמיתי מאינסטגרם: סטורי עם Suggested audio">
-      <figcaption><b>היום:</b> שיר מוצע לכל תמונה</figcaption>
+    <figure class="today" style="position:relative">
+      <span class="tag mock-label">הדמיה</span>
+      <div class="igs">
+        <img class="bg" src="assets/story-photo-ultra-blue.jpg" alt="סטורי: יד מחזיקה פחית Ultra Blue">
+        <span class="x">×</span>
+        <div class="pill"><img src="assets/cover-location.jpg" alt=""><b>Location · Khalid</b></div>
+        <p class="sug">Suggested audio</p>
+        <div class="tools"><i>Aa</i><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 18V5l11-2v13" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="none" stroke="white" stroke-width="2.2"/><circle cx="17" cy="16" r="3" fill="none" stroke="white" stroke-width="2.2"/></svg></i><i>✦</i></div>
+        <p class="detect"><span></span>Monster Ultra Blue detected</p>
+        <p class="cap">Add a caption...</p>
+        <div class="bar"><span>Your story</span><span>Close Friends</span><u>→</u></div>
+      </div>
+      <figcaption><b>1.</b> אינסטגרם מזהה את הפחית ומציע שיר</figcaption>
     </figure>
     <span class="arrow" aria-hidden="true"><svg viewBox="0 0 64 32" width="64" height="32"><path d="M60 16 H6 M18 4 L6 16 L18 28" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
   <div class="phone enter e-zoom" style="--d:1">
@@ -252,14 +280,15 @@
         <i class="handle"></i>
         <div class="search">Search...</div>
         <div class="chips"><b>For you</b><span>Trending</span><span>Original audio</span></div>
-        <div class="feat"><img src="assets/cover-location.jpg" alt=""><span><b>Location</b><em>Khalid · matched to Ultra Blue</em></span></div>
+        <p class="det2"><span></span>Ultra Blue detected · songs matched to it</p>
+        <div class="feat"><img src="assets/cover-location.jpg" alt=""><span><b>Location</b><em>Khalid · Chill · best match</em></span></div>
         <div class="row"><img src="assets/cover-location.jpg" alt=""><span><b>Location</b><em>Khalid · 3:39</em></span><svg viewBox="0 0 16 20" width="13" height="16"><path d="M2 2h12v16l-6-4-6 4z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></div>
         <div class="row"><img src="assets/cover-sunflower.jpg" alt=""><span><b>Sunflower</b><em>Post Malone, Swae Lee · 2:38</em></span><svg viewBox="0 0 16 20" width="13" height="16"><path d="M2 2h12v16l-6-4-6 4z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
   </div>
 
-  <p class="with"><b>עם מונסטר:</b> השיר של הטעם</p>
+  <p class="with"><b>2.</b> כל השירים המוצעים מתאימים לטעם</p>
   </div>
 
   <div class="why enter e-zoom" style="--d:2">
@@ -268,7 +297,7 @@
     <p class="src">הכיוונון בשיתוף <span class="en">Instagram</span> הוא הנחת עבודה</p>
   </div>
 
-  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. בצד ימין צילום מסך אמיתי: כשמעלים סטורי, אינסטגרם כבר מציע שיר אוטומטית, Suggested audio. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
+  <aside class="notes">המהלך השני קורה בתוך אינסטגרם. הפיצ׳ר כבר קיים: כשמעלים סטורי, אינסטגרם מציע שיר אוטומטית, Suggested audio. בהדמיה מימין, אינסטגרם מזהה את פחית ה-Ultra Blue ומציע שיר שמתאים לה, ובהדמיה במרכז כל רשימת ה-For you מותאמת לטעם. כשמעלים סטורי עם פחית מונסטר ופותחים את המוזיקה, השירים שאינסטגרם מציע מותאמים לאופי של הטעם שבתמונה. אולטרה בלו, למשל, מקבל שירים רגועים. האלגוריתם של אינסטגרם כבר מציע שירים לסטורי באופן אוטומטי. אנחנו לא בונים פיצ׳ר חדש: אנחנו מכווננים את ההמלצה מול אינסטגרם, כך שכשהאלגוריתם מזהה פחית מונסטר, הוא מציע את השיר שמתאים לטעם שלה.</aside>
 </section>
 
 </div></div>
