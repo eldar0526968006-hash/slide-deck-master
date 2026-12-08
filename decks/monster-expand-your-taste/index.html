@@ -73,6 +73,22 @@
   .screen { box-sizing: border-box; position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: oklch(17% 0.01 150); direction: ltr; }
   .mock-label { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
 
+  /* slide 3 Monster-themed app */
+  .mapp { background: radial-gradient(260px 200px at 50% 0%, oklch(84% 0.23 135 / .16), transparent 70%), #000; padding: 40px 20px 0; display: flex; flex-direction: column; gap: 12px; font-family: 'Heebo', sans-serif; }
+  .mapp .logo { width: 190px; height: auto; mix-blend-mode: lighten; align-self: center; }
+  .mapp .f-title { font-family: 'Anton', sans-serif; font-size: 32px; text-transform: uppercase; letter-spacing: .02em; text-align: center; line-height: 1; }
+  .mapp .f-title b { font-weight: 400; color: var(--acc); }
+  .mapp .near { font-size: 15px; color: var(--dim); text-align: center; margin-top: -4px; }
+  .mapp .map { width: 100%; height: auto; display: block; }
+  .mapp .result { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; background: oklch(18% 0.01 140); border: 1px solid oklch(84% 0.23 135 / .4); border-radius: 14px; padding: 12px 14px; }
+  .mapp .result i { width: 22px; height: 40px; border-radius: 5px; background: var(--acc); }
+  .mapp .result span { display: flex; flex-direction: column; gap: 2px; }
+  .mapp .result b { font-size: 19px; }
+  .mapp .result em { font-style: normal; font-size: 14px; color: var(--dim); }
+  .mapp .result u { text-decoration: none; font-family: 'Anton', sans-serif; font-size: 18px; background: var(--acc); color: black; padding: 8px 14px; border-radius: 10px; }
+  .mapp .row { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: center; padding: 6px 14px; font-size: 17px; }
+  .mapp .row i { width: 14px; height: 26px; border-radius: 4px; justify-self: center; }
+  .mapp .row em { font-style: normal; color: var(--dim); font-size: 15px; }
   /* slide 4 compare */
   .idea .compare { grid-column: 1 / 3; grid-row: 2; display: grid; grid-template-columns: 330px 64px 330px; grid-template-rows: 1fr auto; column-gap: 40px; row-gap: 20px; align-items: center; justify-content: center; }
   .compare .today { margin: 0; grid-row: 1 / 3; display: flex; flex-direction: column; gap: 18px; align-self: start; }
@@ -128,9 +144,9 @@
   <span class="fridge" style="right:0"></span><span class="fridge" style="left:0"></span>
   <p class="pair enter e-zoom"><span class="en">MONSTER ENERGY</span> · חדשנות במובייל ובסושיאל</p>
   <h1 class="display en enter e-zoom">Expand your <span class="acc">taste</span></h1>
-  <p class="line enter e-zoom">מוצאים כל טעם של מונסטר בעולם, ומקבלים לכל טעם את הפסקול שלו.</p>
+  <p class="line enter e-zoom">מוצאים את הטעם הבא של מונסטר ליד הבית, ומקבלים לכל טעם את הפסקול שלו.</p>
   <p class="who enter e-zoom">מגישים: <b>[שם] · [שם] · [שם]</b><br>חדשנות בפרסום</p>
-  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו עושים מזה שני מהלכים: אפליקציה שמוצאת כל טעם בעולם, ופיצ׳ר באינסטגרם שנותן לכל טעם פסקול. </aside>
+  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו עושים מזה שני מהלכים: אפליקציה שמראה אילו טעמים נמכרים לידך, ופיצ׳ר באינסטגרם שנותן לכל טעם פסקול. </aside>
 </section>
 
 <!-- 2 · Original ad + USP (portfolio) -->
@@ -147,47 +163,49 @@
   <aside class="notes">המודעה שבחרנו מציגה את כל הפחיות, כל הטעמים וכל הצבעים, בפריים אחד. המסר שלה הוא מגוון: מונסטר היא לא טעם אחד, אלא עשרות ומאות טעמים, ולכל אחד צבע ואופי משלו. לפי הנחת העבודה שלנו היו למונסטר בין 150 ל-300 טעמים לאורך השנים. זה ה-USP שעליו בנינו את שני המהלכים.</aside>
 </section>
 
-<!-- 3 · Move 1: world flavour finder app -->
-<section class="slide idea" style="--acc: var(--violet)">
+<!-- 3 · Move 1: local flavour finder app, Monster theme -->
+<section class="slide idea" style="--acc: var(--green)">
   <header class="enter e-slide">
     <p class="kicker">מהלך 1 · אפליקציית <span class="en">Expand your taste</span></p>
-    <h2>בוחרים כל טעם בעולם, ורואים איפה הוא הכי קרוב אליכם</h2>
+    <h2>בוחרים טעם, ורואים איפה הוא נמכר הכי קרוב אליכם</h2>
   </header>
 
   <ol class="steps enter e-slide" style="--d:1">
-    <li><span><b>כל הטעמים מכל העולם</b> ברשימה אחת, גם אלה שלא נמכרים בארץ.</span></li>
-    <li><span><b>בוחרים טעם,</b> והאפליקציה מראה לפי נתוני ההפצה לאן הוא הגיע, ואיפה הכי קרוב.</span></li>
-    <li><span><b>קרוב? הולכים לקנות.</b> רחוק? הוא נכנס לרשימת הטעמים שתרצו לטעום.</span></li>
+    <li><span><b>המפה מראה אילו טעמים הגיעו לאזור שלכם,</b> לפי נתוני ההפצה של מונסטר.</span></li>
+    <li><span><b>בוחרים טעם</b> שעוד לא טעמתם.</span></li>
+    <li><span><b>מקבלים את נקודת המכירה הקרובה</b> והולכים לקנות.</span></li>
   </ol>
 
   <div class="phone enter e-slide" style="--d:1">
     <span class="tag mock-label">הדמיה</span>
-    <div class="screen finder">
-      <p class="f-title">Find any flavor</p>
-      <div class="chips"><span>Ultra Blue</span><span class="on">Ultra Rosá</span><span>Mango Loco</span><span>Ultra White</span></div>
+    <div class="screen mapp">
+      <img class="logo" src="assets/monster-logo-crop.png" alt="Monster Energy">
+      <p class="f-title">Expand your <b>taste</b></p>
+      <p class="near">12 flavors near you</p>
       <svg class="map" viewBox="0 0 340 300" aria-hidden="true">
-        <rect width="340" height="300" rx="18" fill="oklch(19% 0.01 300)"/>
-        <g fill="none" stroke="oklch(30% 0.015 300)" stroke-width="1.5">
-          <circle cx="170" cy="150" r="120"/>
-          <ellipse cx="170" cy="150" rx="60" ry="120"/><ellipse cx="170" cy="150" rx="100" ry="120"/><path d="M170 30 V270"/>
-          <ellipse cx="170" cy="150" rx="120" ry="40"/><ellipse cx="170" cy="150" rx="120" ry="85"/><path d="M50 150 H290"/>
+        <rect width="340" height="300" rx="16" fill="oklch(17% 0.01 140)"/>
+        <g stroke="oklch(25% 0.012 140)" stroke-width="12" stroke-linecap="round" fill="none">
+          <path d="M-10 70 L350 100"/><path d="M-10 210 L350 185"/><path d="M80 -10 L110 310"/><path d="M240 -10 L220 310"/>
         </g>
-        <g fill="oklch(40% 0.02 300)"><circle cx="110" cy="120" r="5"/><circle cx="235" cy="105" r="5"/><circle cx="205" cy="215" r="5"/><circle cx="120" cy="200" r="5"/></g>
-        <path d="M196 176 Q170 96 132 92" fill="none" stroke="oklch(70% 0.2 305)" stroke-width="3" stroke-dasharray="6 6"/>
-        <circle cx="196" cy="176" r="9" fill="white"/><circle cx="196" cy="176" r="20" fill="white" opacity=".15"/>
-        <g transform="translate(132 92)"><path d="M0 0c0 0-18-20-18-33a18 18 0 0 1 36 0c0 13-18 33-18 33z" fill="oklch(70% 0.2 305)"/><circle cx="0" cy="-33" r="7" fill="oklch(14% 0.01 150)"/></g>
+        <g stroke="oklch(22% 0.01 140)" stroke-width="5" fill="none"><path d="M-10 140 L350 140"/><path d="M165 -10 L170 310"/></g>
+        <circle cx="168" cy="150" r="22" fill="oklch(84% 0.23 135)" opacity=".18"/><circle cx="168" cy="150" r="9" fill="white"/>
+        <g><circle cx="98" cy="96" r="11" fill="oklch(70% 0.2 305)"/><circle cx="270" cy="70" r="11" fill="oklch(82% 0.13 215)"/><circle cx="60" cy="240" r="11" fill="oklch(92% 0.01 150)"/><circle cx="292" cy="250" r="11" fill="oklch(74% 0.17 55)"/></g>
+        <g transform="translate(228 196)"><path d="M0 0c0 0-20-22-20-36a20 20 0 0 1 40 0c0 14-20 36-20 36z" fill="oklch(84% 0.23 135)"/><circle cx="0" cy="-36" r="7" fill="black"/></g>
       </svg>
-      <div class="result"><b>Ultra Rosá</b><span>Nearest: United Kingdom · add to your list</span></div>
+      <div class="result"><i></i><span><b>Ultra Paradise</b><em>Nearest store · 350 m</em></span><u>GO</u></div>
+      <p class="near" style="text-align:start;margin-top:6px">More near you</p>
+      <div class="row"><i style="background:oklch(70% 0.2 305)"></i><b>Ultra Violet</b><em>600 m</em></div>
+      <div class="row"><i style="background:oklch(82% 0.13 215)"></i><b>Ultra Blue</b><em>1.1 km</em></div>
     </div>
   </div>
 
   <div class="why enter e-slide" style="--d:2">
     <h3>למה זה עובד</h3>
-    <p>מאות טעמים הופכים למפה לגלות. המגוון כבר לא מספר על הנייר: רואים אותו, ורוצים לטעום עוד.</p>
-    <p class="src">הנחת עבודה: מונסטר והמפיצים משתפים נתוני הפצה. המיקום בהדמיה לדוגמה</p>
+    <p>המגוון הופך לחיפוש בשכונה: הטעם הבא שלכם נמצא במרחק הליכה.</p>
+    <p class="src">הנחת עבודה: מונסטר והמפיצים משתפים נתוני הפצה. המפה והמרחק לדוגמה</p>
   </div>
 
-  <aside class="notes">המהלך הראשון הוא אפליקציה בשם Expand your taste. יש בה את כל הטעמים של מונסטר מכל העולם, גם כאלה שלא נמכרים בארץ. בוחרים טעם, והאפליקציה מראה, לפי נתוני ההפצה של מונסטר, לאילו אזורים הוא הגיע ואיפה הכי קרוב אליכם. אם הוא קרוב, הולכים לקנות. אם הוא רחוק, הוא נכנס לרשימת הטעמים שאתם רוצים לטעום, למשל בטיול הבא. ככה מאות טעמים הופכים ממספר למפה שרוצים לחקור. הנחת העבודה היא שמונסטר והמפיצים משתפים את נתוני ההפצה.</aside>
+  <aside class="notes">המהלך הראשון הוא אפליקציה בשם Expand your taste, בעיצוב של מונסטר. פותחים אותה, ורואים על מפה אילו טעמים של מונסטר הגיעו לאזור שבו אתם נמצאים, לפי נתוני ההפצה. בוחרים טעם שעוד לא טעמתם, והאפליקציה מראה את נקודת המכירה הכי קרובה. כך המגוון הופך לחיפוש בשכונה: הטעם הבא נמצא במרחק הליכה. הנחת העבודה היא שמונסטר והמפיצים משתפים את נתוני ההפצה.</aside>
 </section>
 
 <!-- 4 · Move 2: Instagram story music, matched to your can -->
