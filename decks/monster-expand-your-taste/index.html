@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expand Your Taste</title>
+<meta name="description" content="מונסטר × אפליקציות מוזיקה: שני מהלכים במדיה החברתית, לקורס חדשנות בפרסום.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Heebo:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_base.css">
+<style>
+  :root {
+    --night: oklch(14% 0.008 150);
+    --ink:   oklch(96% 0.005 150);
+    --dim:   oklch(74% 0.01 150);
+    --line:  oklch(30% 0.01 150);
+    --cell:  oklch(19% 0.01 150);
+    --stage-bg: var(--night); --slide-bg: var(--night);
+    /* one accent per slide, taken from a can colour */
+    --green:  oklch(84% 0.23 135);
+    --violet: oklch(70% 0.2 305);
+    --cyan:   oklch(82% 0.13 215);
+  }
+  .slide {
+    --acc: var(--green);
+    font-family: 'Heebo', sans-serif; color: var(--ink); box-sizing: border-box; padding: 96px 120px 104px;
+    background: radial-gradient(1100px 700px at 50% 115%, color-mix(in oklch, var(--acc) 13%, transparent), transparent 70%), var(--night);
+  }
+  .en { direction: ltr; unicode-bidi: isolate; }
+  .display { font-family: 'Anton', 'Heebo', sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+  .acc { color: var(--acc); }
+  h1, h2, h3, p { margin: 0; }
+  h2 { font-size: 64px; font-weight: 900; line-height: 1.12; letter-spacing: -0.01em; max-width: 1560px; }
+  .kicker { font-size: 30px; font-weight: 700; color: var(--acc); letter-spacing: 0.02em; margin-bottom: 18px; }
+  .src { font-size: 24px; color: var(--dim); line-height: 1.4; }
+  .tag { display: inline-block; font-size: 24px; font-weight: 700; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); color: var(--dim); }
+
+  /* ---------- 1 · Cover ---------- */
+  .cover { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 30px; }
+  .cover .pair { font-size: 40px; font-weight: 700; color: var(--dim); }
+  .cover h1 { font-size: 250px; line-height: 0.92; }
+  .cover .line { font-size: 40px; font-weight: 500; max-width: 1200px; line-height: 1.4; }
+  .cover .who { margin-top: 36px; font-size: 32px; color: var(--dim); line-height: 1.6; }
+  .cover .who b { color: var(--ink); font-weight: 700; }
+  .fridge { position: absolute; top: 0; bottom: 0; width: 14px; background: linear-gradient(var(--acc), transparent 85%); opacity: .55; }
+
+  /* ---------- 2 · Inspiration ---------- */
+  .insp { display: grid; grid-template-columns: 1fr 520px 1fr; grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 48px; }
+  .insp > h2 { font-size: 58px; }
+  .insp > h2 { grid-column: 1 / -1; }
+  .shot { margin: 0; display: flex; flex-direction: column; gap: 18px; }
+  .shot img { display: block; width: 100%; border-radius: 20px; outline: 1px solid oklch(100% 0 0 / .1); outline-offset: -1px; }
+  .ad { grid-column: 2; grid-row: 2; align-self: start; }
+  .ad img { height: 600px; object-fit: cover; }
+  .msg { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; gap: 40px; justify-content: center; }
+  .msg .big { font-size: 104px; line-height: 1; color: var(--acc); }
+  .msg p.body { font-size: 34px; line-height: 1.4; }
+  .trend { grid-column: 3; grid-row: 2; align-self: start; }
+  .trend img { height: 500px; width: auto; max-width: 100%; object-fit: cover; }
+  .shot figcaption { font-size: 28px; line-height: 1.4; }
+
+  /* ---------- 3 / 4 · Ideas ---------- */
+  .idea { display: grid; grid-template-columns: 1fr 480px 1fr; grid-template-rows: auto 1fr; column-gap: 72px; row-gap: 64px; padding-top: 80px; }
+  .idea > header { grid-column: 1 / -1; }
+  .steps { grid-column: 1; grid-row: 2; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; justify-content: center; gap: 34px; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 64px 1fr; gap: 22px; align-items: start; font-size: 32px; line-height: 1.38; }
+  .steps li::before { content: counter(s); font-family: 'Anton', sans-serif; font-size: 48px; line-height: 1; color: var(--acc); text-align: center; padding-top: 2px; }
+  .steps b { font-weight: 700; }
+  .why { grid-column: 3; grid-row: 2; align-self: center; background: var(--cell); border-radius: 28px; padding: 44px 44px 48px; display: flex; flex-direction: column; gap: 22px; }
+  .why h3 { font-size: 30px; font-weight: 700; color: var(--acc); }
+  .why p { font-size: 32px; line-height: 1.42; }
+  .why .src { margin-top: 6px; }
+
+  /* phone mockup */
+  .phone { grid-column: 2; grid-row: 2; justify-self: center; align-self: start; position: relative; width: 380px; height: 740px; border-radius: 64px; background: oklch(8% 0.005 150); padding: 16px; box-sizing: border-box;
+           box-shadow: 0 0 0 2px oklch(34% 0.01 150), 0 40px 120px -30px color-mix(in oklch, var(--acc) 45%, transparent); }
+  .screen { box-sizing: border-box; position: relative; width: 100%; height: 100%; border-radius: 50px; overflow: hidden; background: oklch(17% 0.01 150); direction: ltr; }
+  .mock-label { position: absolute; top: -48px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+  /* music player screen */
+  .player { padding: 52px 26px 0; display: flex; flex-direction: column; gap: 22px; font-family: 'Heebo', sans-serif; }
+  .player .cover-art { height: 250px; border-radius: 18px; display: grid; place-items: center; background: radial-gradient(circle at 50% 70%, color-mix(in oklch, var(--acc) 55%, black), oklch(14% 0.03 305)); }
+  .player .pl-title { font-family: 'Anton', sans-serif; font-size: 34px; letter-spacing: .02em; text-transform: uppercase; }
+  .player .pl-sub { font-size: 18px; color: var(--dim); margin-top: -14px; }
+  .player .ctrl { display: flex; align-items: center; justify-content: space-between; }
+  .player .play { width: 64px; height: 64px; border-radius: 50%; background: var(--acc); display: grid; place-items: center; }
+  .player .shuffle { font-size: 17px; font-weight: 700; color: var(--acc); border: 2px solid var(--acc); border-radius: 999px; padding: 6px 14px; }
+  .track { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; }
+  .track i { display: block; width: 44px; height: 44px; border-radius: 8px; background: oklch(28% 0.01 150); }
+  .track span { display: flex; flex-direction: column; gap: 8px; }
+  .track span::before, .track span::after { content: ''; height: 12px; border-radius: 6px; background: oklch(36% 0.01 150); width: var(--w, 80%); }
+  .track span::after { width: calc(var(--w, 80%) * .55); background: oklch(27% 0.01 150); }
+
+  /* AR camera screen */
+  .cam { position: absolute; inset: 0; background: radial-gradient(420px 520px at 50% 56%, color-mix(in oklch, var(--acc) 26%, oklch(13% 0.01 230)), oklch(9% 0.005 230) 75%); }
+  .cam svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; }
+  .cam .rail { position: absolute; right: 14px; bottom: 190px; display: flex; flex-direction: column; gap: 22px; align-items: center; }
+  .cam .rail i { width: 40px; height: 40px; border-radius: 50%; background: oklch(100% 0 0 / .22); }
+  .cam .caption { position: absolute; left: 22px; right: 70px; bottom: 150px; font: 700 21px/1.3 'Heebo', sans-serif; color: white; }
+  .cam .sticker { position: absolute; left: 22px; bottom: 96px; display: inline-flex; align-items: center; gap: 10px; background: white; color: oklch(14% 0.01 150); font: 700 18px/1 'Heebo', sans-serif; padding: 11px 16px; border-radius: 12px; }
+  .cam .sticker b { width: 18px; height: 18px; border-radius: 50%; background: var(--acc); }
+  .cam .rec { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); width: 0; }
+  .cam .fx { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); font: 700 17px/1 'Heebo', sans-serif; color: white; background: oklch(0% 0 0 / .45); padding: 9px 16px; border-radius: 999px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="deck-viewport"><div class="deck-stage">
+
+<!-- 1 · Names -->
+<section class="slide cover">
+  <span class="fridge" style="right:0"></span><span class="fridge" style="left:0"></span>
+  <p class="pair enter e-zoom"><span class="en">MONSTER ENERGY</span> × אפליקציות מוזיקה</p>
+  <h1 class="display en enter e-zoom">Expand your <span class="acc">taste</span></h1>
+  <p class="line enter e-zoom">כל טעם של מונסטר הוא ז׳אנר. מרחיבים את הטעם בפה, ואת הטעם באוזניים.</p>
+  <p class="who enter e-zoom">מגישים: <b>[שם] · [שם] · [שם]</b><br>חדשנות בפרסום</p>
+  <aside class="notes">שלום, אנחנו [שמות]. בחרנו במונסטר. הרעיון שלנו נקרא Expand your taste: מונסטר מוכרת מגוון ענק של טעמים, ואנחנו הופכים כל טעם לסוג מוזיקה. כך מי שמרחיב את הטעם המוזיקלי שלו, מרחיב גם את הטעמים שהוא שותה.</aside>
+</section>
+
+<!-- 2 · Inspiration ad + brand message -->
+<section class="slide insp" style="--acc: var(--green)">
+  <h2 class="enter e-rise">מונסטר מוכרת מגוון: כל צבע הוא טעם, <span class="acc">וכל טעם אומר משהו עליך</span></h2>
+
+  <div class="msg enter e-rise" style="--d:1">
+    <div>
+      <p class="kicker">המסר של המותג</p>
+      <p class="big display en">Unleash the Beast</p>
+    </div>
+    <p class="body"><b class="acc">300+</b> טעמים תחת מותג אחד, ולכל אחד צבע משלו. ה-USP שלנו הוא המגוון.</p>
+    <p class="src">מקורות: סלוגן, <span class="en">monsterenergy.com</span> · מספר הטעמים, ויקיפדיה (מרץ 2026)</p>
+  </div>
+
+  <figure class="shot ad enter e-rise" style="--d:1">
+    <img src="assets/all-flavors-ad.png" alt="מודעה: פחיות מונסטר בטעמים וצבעים שונים מתפוצצות סביב Juiced Mango Loco">
+    <figcaption class="src">המודעה: כל הטעמים והצבעים בפריים אחד · מקור: [להשלים]</figcaption>
+  </figure>
+
+  <figure class="shot trend enter e-rise" style="--d:2">
+    <img src="assets/tiktok-trend.png" alt="צילום מסך מטיקטוק: What Monster flavour you get says about you">
+    <figcaption><b>הטרנד שהצית אותנו:</b> <span class="en">“What Monster flavour you get says about you”</span><br><span class="src">טיקטוק · חשבון: [להשלים]</span></figcaption>
+  </figure>
+
+  <aside class="notes">ההשראה שלנו מגיעה משני מקומות. הראשון הוא המודעה: כל הפחיות, כל הצבעים, בפריים אחד. מונסטר מוכרת מגוון, ויש לה מעל 300 טעמים בעולם. השני הוא טרנד בטיקטוק, שבו אנשים מסבירים מה הטעם שאתה בוחר אומר עליך. לקחנו את שני הדברים יחד: אם הטעם אומר משהו עליך, הוא יכול להגיד גם איזו מוזיקה אתה שומע. ומשם מגיע הסלוגן של מונסטר, Unleash the Beast: כל טעם משחרר חיה אחרת.</aside>
+</section>
+
+<!-- 3 · Idea 1: scan -> random playlist -->
+<section class="slide idea" style="--acc: var(--violet)">
+  <header class="enter e-slide">
+    <p class="kicker">רעיון 1 · סריקה לאפליקציית מוזיקה</p>
+    <h2>סורקים פחית, ומקבלים פלייליסט שעוד לא שמעתם</h2>
+  </header>
+
+  <ol class="steps enter e-slide" style="--d:1">
+    <li><span><b>סורקים את הפחית</b> עם הטלפון, ונפתח <span class="en">Spotify</span> או <span class="en">Apple Music</span>.</span></li>
+    <li><span><b>הטעם בוחר ז׳אנר.</b> סגול לפופ אלקטרוני, ירוק לרוק. כל צבע הוא סגנון.</span></li>
+    <li><span><b>הפלייליסט אקראי</b> מתוך מאגר. אותה פחית בפעם הבאה תיתן רשימה אחרת.</span></li>
+  </ol>
+
+  <div class="phone enter e-slide" style="--d:1">
+    <span class="tag mock-label">הדמיה</span>
+    <div class="screen player">
+      <div class="cover-art">
+        <svg width="100" height="200" viewBox="0 0 120 230" aria-hidden="true"><rect x="6" y="10" width="108" height="214" rx="16" fill="oklch(52% 0.22 305)"/><rect x="14" y="2" width="92" height="16" rx="7" fill="oklch(80% 0.02 305)"/><text x="60" y="122" text-anchor="middle" font-family="Anton" font-size="23" fill="white">ULTRA</text><text x="60" y="150" text-anchor="middle" font-family="Anton" font-size="23" fill="white">VIOLET</text></svg>
+      </div>
+      <p class="pl-title">Ultra Violet Mix #07</p>
+      <p class="pl-sub">Electro-Pop · Shuffled for this can</p>
+      <div class="ctrl"><span class="shuffle">New mix every scan</span><span class="play"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M3 2l19 11L3 24z" fill="oklch(14% 0.01 150)"/></svg></span></div>
+      <div class="track"><i></i><span style="--w:86%"></span></div>
+      <div class="track"><i></i><span style="--w:70%"></span></div>
+      <div class="track"><i></i><span style="--w:92%"></span></div>
+      <div class="track"><i></i><span style="--w:64%"></span></div>
+    </div>
+  </div>
+
+  <div class="why enter e-slide" style="--d:2">
+    <h3>למה זה עובד</h3>
+    <p>כל סריקה היא הפתעה, אז יש סיבה לחזור. ומי שרוצה ז׳אנר חדש, צריך לטעום טעם חדש.</p>
+    <p class="src">שיוך הצבעים לז׳אנרים הוא דוגמה להמחשה</p>
+  </div>
+
+  <aside class="notes">רעיון ראשון. על כל פחית יש קוד. סורקים אותו, ונפתח פלייליסט ב-Spotify או ב-Apple Music. הטעם קובע את הז׳אנר: הסגול, למשל, הוא פופ אלקטרוני. החידוש הוא שהפלייליסט נבחר באקראי מתוך מאגר גדול, כך שגם אם תקנה שוב את אותו טעם, תקבל רשימה אחרת. זה נותן סיבה לחזור ולסרוק, וגם סיבה לנסות טעם אחר כדי לגלות ז׳אנר אחר. זה ה-Expand your taste.</aside>
+</section>
+
+<!-- 4 · Idea 2: AR effect inside TikTok / Instagram -->
+<section class="slide idea" style="--acc: var(--cyan)">
+  <header class="enter e-zoom">
+    <p class="kicker">רעיון 2 · אפקט <span class="en">AR</span> בטיקטוק ובאינסטגרם</p>
+    <h2>מכוונים את המצלמה לפחית, ואמן וירטואלי יוצא ממנה</h2>
+  </header>
+
+  <ol class="steps enter e-zoom" style="--d:1">
+    <li><span><b>פותחים את האפקט של מונסטר</b> בטיקטוק או באינסטגרם ומכוונים לפחית.</span></li>
+    <li><span><b>אמן וירטואלי בצבע הטעם</b> קם מהפחית ומופיע בשיר של הז׳אנר שלה.</span></li>
+    <li><span><b>מצלמים ומשתפים</b> בפורמט של הטרנד. הסרטון נגמר בלינק לפלייליסט.</span></li>
+  </ol>
+
+  <div class="phone enter e-zoom" style="--d:1">
+    <span class="tag mock-label">הדמיה</span>
+    <div class="screen cam">
+      <svg viewBox="0 0 388 788" aria-hidden="true">
+        <g transform="translate(0 -70)">
+        <!-- light beam from the can -->
+        <path d="M150 590 L60 150 L328 150 L238 590 Z" fill="oklch(82% 0.13 215 / .12)"/>
+        <!-- virtual artist: original figure made of light -->
+        <g fill="none" stroke="oklch(86% 0.12 215)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="194" cy="218" r="38"/>
+          <path d="M150 214 a44 44 0 0 1 88 0"/>
+          <rect x="141" y="206" width="16" height="30" rx="7" fill="oklch(86% 0.12 215)"/>
+          <rect x="231" y="206" width="16" height="30" rx="7" fill="oklch(86% 0.12 215)"/>
+          <path d="M194 258 L194 380"/>
+          <path d="M194 288 L136 250 L112 206"/>
+          <path d="M194 288 L250 330 L284 300"/>
+          <path d="M194 380 L160 470"/>
+          <path d="M194 380 L230 468"/>
+        </g>
+        <g fill="oklch(86% 0.12 215)"><circle cx="96" cy="300" r="5"/><circle cx="300" cy="240" r="4"/><circle cx="276" cy="420" r="6"/><circle cx="108" cy="420" r="4"/></g>
+        <!-- the can on a table -->
+        <ellipse cx="194" cy="640" rx="96" ry="14" fill="oklch(0% 0 0 / .5)"/>
+        <rect x="150" y="482" width="88" height="156" rx="12" fill="oklch(62% 0.13 215)"/>
+        <rect x="157" y="474" width="74" height="14" rx="6" fill="oklch(85% 0.02 215)"/>
+        <text x="194" y="568" text-anchor="middle" font-family="Anton" font-size="18" fill="white">ULTRA BLUE</text>
+        </g>
+        <!-- record button -->
+        <circle cx="194" cy="748" r="30" fill="none" stroke="white" stroke-width="5"/>
+        <circle cx="194" cy="748" r="21" fill="oklch(62% 0.2 25)"/>
+      </svg>
+      <span class="fx">Monster · Expand your taste</span>
+      <div class="rail"><i></i><i></i><i></i></div>
+      <p class="caption">What your Monster says about you</p>
+      <span class="sticker"><b></b>Your playlist</span>
+    </div>
+  </div>
+
+  <div class="why enter e-zoom" style="--d:2">
+    <h3>למה זה עובד</h3>
+    <p>אנשים כבר מצלמים את הטרנד הזה. אנחנו נותנים להם כלי לצלם אותו, וכל סרטון הופך לפרסומת שהם מפיצים בעצמם.</p>
+    <p class="src">האמן הווירטואלי הוא דמות מקורית לשיתוף פעולה, להמחשה</p>
+  </div>
+
+  <aside class="notes">רעיון שני, בתוך הרשת החברתית עצמה. מונסטר משיקה אפקט AR בטיקטוק ובאינסטגרם. מכוונים את המצלמה לפחית, ואמן וירטואלי, אווטאר בצבע הטעם, קם מתוכה ומופיע בשיר מהז׳אנר שלה. המשתמש מצלם, והסרטון יוצא אוטומטית בפורמט של הטרנד: What your Monster says about you. בסוף הסרטון יש לינק לפלייליסט מהרעיון הראשון, כך ששני הרעיונות מזינים זה את זה. ותקדים: מונסטר כבר חשפו פחית ב-AR, בהשקה של Ultra Fantasy Ruby Red ב-2024.</aside>
+</section>
+
+</div></div>
+<div class="notes-panel" aria-live="polite"></div><div class="deck-count"></div>
+<script src="../_engine.js"></script>
+</body>
+</html>
