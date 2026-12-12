@@ -35,18 +35,16 @@
     box-shadow: 0 30px 60px oklch(20% .02 70 / .22); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 52px 40px; box-sizing: border-box; }
   .folder .front img { height: 92px; width: auto; display: block; }
   .folder .front span { font-size: 26px; font-weight: 500; color: oklch(84% .01 80); letter-spacing: .06em; }
-  .can { position: absolute; z-index: 2; left: 50%; top: 40px; width: 104px; height: auto; margin-left: -52px;
-    transform: translate(var(--x), var(--y)) rotate(var(--r)); filter: drop-shadow(0 18px 20px oklch(20% .02 70 / .25)); }
-  .c1 { --x: -290px; --y: 40px; --r: -16deg; } .c2 { --x: -148px; --y: -8px; --r: -7deg; } .c3 { --x: 0px; --y: -28px; --r: 0deg; }
-  .c4 { --x: 148px; --y: -8px; --r: 7deg; } .c5 { --x: 290px; --y: 40px; --r: 16deg; }
+  .cans { position: absolute; z-index: 2; left: 50%; top: -6px; width: 980px; height: auto; margin-left: -490px; max-width: none; max-height: none;
+    filter: drop-shadow(0 18px 22px oklch(20% .02 70 / .22)); }
   .cover h1 { font-family: 'Anton', 'Heebo', sans-serif; font-weight: 400; font-size: 150px; letter-spacing: .005em; line-height: 1; text-transform: uppercase; direction: ltr; }
   .cover h1 b { font-weight: 400; color: var(--mon-ink); }
   .cover .sub { margin-top: 22px; font-size: 44px; font-weight: 500; color: var(--dim); }
   .cover .names { margin-top: 26px; font-size: 32px; font-weight: 700; }
   .cover .names i { font-style: normal; color: var(--dim); font-weight: 400; padding: 0 12px; }
   /* cover entrance: the cans pop out of the folder and fan open */
-  .slide.active .can { animation: popOut .85s var(--ease-out) both; animation-delay: calc(.2s + var(--i) * .07s); }
-  @keyframes popOut { 0% { transform: translate(0, 300px) rotate(0) scale(.7); } 100% { transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1); } }
+  .slide.active .cans { animation: popOut .9s var(--ease-out) .15s both; }
+  @keyframes popOut { 0% { transform: translateY(260px) scale(.9); } 100% { transform: none; } }
   .slide.active.cover h1, .slide.active.cover .sub, .slide.active.cover .names { animation: rise .7s var(--ease-out) both; }
   .slide.active.cover .sub { animation-delay: .08s; } .slide.active.cover .names { animation-delay: .16s; }
 
@@ -211,11 +209,7 @@
 <section class="slide cover">
   <div class="folder" aria-hidden="true">
     <div class="back"></div>
-    <img class="can c1" style="--i:0" src="assets/can-ultra-violet.png" alt="">
-    <img class="can c2" style="--i:1" src="assets/can-ultra-paradise.png" alt="">
-    <img class="can c3" style="--i:2" src="assets/can-ultra-blue.png" alt="">
-    <img class="can c4" style="--i:3" src="assets/can-ultra-rosa.png" alt="">
-    <img class="can c5" style="--i:4" src="assets/can-ultra-sunrise.png" alt="">
+    <img class="cans" src="assets/monster-ultra-row-cut.png" alt="">
     <div class="front"><img src="assets/monster-claw-green.png" alt=""><span>02 מהלכים · <span class="en">2026</span></span></div>
   </div>
   <h1>Expand your <b>taste</b></h1>

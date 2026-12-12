@@ -12,6 +12,6 @@ Not data, stated as such on the slides:
 - Slide 4: the feature itself is real (team screenshot). Tuning its suggestions with Instagram so a Monster can gets its flavor's song is a working assumption, labelled on the slide. The "Chill" genre for Ultra Blue is illustrative.
 - Both phone screens are mockups, marked "הדמיה".
 
-Can images (slides 3-4) and the green claw logo (slide 3) are cut from assets/monster-can-grid.png, a product grid supplied by the team (source to be filled in). assets/monster-ultra-lineup-ad.jpg is also from the team, unused.
+Cover can row (slide 1): assets/monster-ultra-row-hq.png, a Monster Ultra product line-up supplied by the team (source to be filled in). Can images (slides 3-4) and the green claw logo are cut from assets/monster-can-grid.png, a product grid supplied by the team (source to be filled in). assets/monster-ultra-lineup-ad.jpg is also from the team, unused.
 
 Slide 4 mockup: story photo of an Ultra Blue can and the two album covers (Khalid, "American Teen"; "Spider-Man: Into the Spider-Verse" soundtrack) supplied by the team; the layout mirrors a team screenshot of Instagram's music picker. Songs are real tracks, titles, artists and durations only, picked by us as examples of a "Chill" match for Ultra Blue: "Location" by Khalid, "Sunflower" by Post Malone and Swae Lee.
